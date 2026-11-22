@@ -796,6 +796,51 @@
   font-family: var(--font-mono);
 }
 
+.focus {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.focus-card {
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.focus-card h3 {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.focus-card ul {
+  display: grid;
+  gap: 6px;
+}
+
+.focus-card li {
+  display: flex;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.focus-card li span {
+  color: var(--accent);
+  flex: none;
+}
+
+.focus-card[data-tone='violet'] li span {
+  color: var(--accent-2);
+}
+
 .services {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

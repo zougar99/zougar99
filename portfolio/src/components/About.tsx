@@ -1,5 +1,12 @@
-import type { ReactElement } from 'react'
-import { facts, skillGroups, type SkillGroup } from '../data/profile'
+import { Fragment, type ReactElement, type ReactNode } from 'react'
+import {
+  aboutYaml,
+  facts,
+  listFromYaml,
+  skillGroups,
+  type SkillGroup,
+  type YamlEntry,
+} from '../data/profile'
 import { CodeIcon, ExtensionsIcon, PenIcon, PythonIcon } from './Icons'
 
 const icons: Record<SkillGroup['icon'], ReactElement> = {
@@ -9,20 +16,70 @@ const icons: Record<SkillGroup['icon'], ReactElement> = {
   opensource: <CodeIcon />,
 }
 
+/** Renders the README `about me` YAML block with light syntax colouring. */
+function YamlBlock({ entries }: { entries: YamlEntry[] }) {
+  const lines: ReactNode[] = []
+
+  entries.forEach((entry, index) => {
+    if (index > 0) lines.push('\n')
+
+    if (entry.value !== undefined) {
+      lines.push(
+        <Fragment key={entry.key}>
+          <span className="k">{entry.key}</span>: <span className="s">&quot;{entry.value}&quot;</span>
+        </Fragment>,
+      )
+      return
+    }
+
+    lines.push(
+      <Fragment key={entry.key}>
+        <span className="k">{entry.key}</span>:
+      </Fragment>,
+    )
+
+    if (entry.list) {
+      entry.list.forEach((item, itemIndex) => {
+        lines.push(
+          <Fragment key={`${entry.key}-${itemIndex}`}>
+            {'\n  '}
+            <span className="d">-</span> <span className="s">{item}</span>
+          </Fragment>,
+        )
+      })
+    }
+
+    if (entry.map) {
+      entry.map.forEach((pair) => {
+        lines.push(
+          <Fragment key={`${entry.key}-${pair.key}`}>
+            {'\n  '}
+            <span className="k">{pair.key}</span>: <span className="s">&quot;{pair.value}&quot;</span>
+          </Fragment>,
+        )
+      })
+    }
+  })
+
+  return <>{lines}</>
+}
+
 export function About() {
+  const interests = listFromYaml('interests')
+  const learning = listFromYaml('learning')
+
   return (
     <section className="section" id="about">
       <div className="container">
         <div className="section__head reveal">
           <div>
-            <span className="section__label">01 — about</span>
+            <span className="section__label">01 — about me</span>
             <h2 className="section__title">
               A one-person product studio for <em>small sharp tools</em>.
             </h2>
             <p className="section__sub">
-              Most of what I ship starts as a personal annoyance: a browser that leaks too much, a Windows
-              machine that got slow, a mailing list that needed a real desktop tool. I fix it, then I publish
-              it.
+              Firefox extension developer, Python desktop app developer and tech blogger — straight from my
+              GitHub profile. I fix it, automate it, then write about it.
             </p>
           </div>
         </div>
@@ -35,46 +92,32 @@ export function About() {
                 <i />
                 <i />
               </div>
-              <span className="code-card__file">profile.yml</span>
+              <span className="code-card__file">about_me.yml</span>
             </div>
             <pre className="code-card__body">
               <code>
-                <span className="c"># the short version</span>
+                <span className="c"># about me — from the profile README</span>
                 {'\n'}
-                <span className="k">name</span>: <span className="s">WerList99</span>
-                {'\n'}
-                <span className="k">roles</span>:{'\n'}
-                {'  '}- <span className="s">Firefox Extension Developer</span>
-                {'\n'}
-                {'  '}- <span className="s">Python Desktop App Developer</span>
-                {'\n'}
-                {'  '}- <span className="s">Tech Blogger</span>
-                {'\n'}
-                <span className="k">connect</span>:{'\n'}
-                {'  '}<span className="k">telegram</span>: <span className="s">"@werlist99"</span>
-                {'\n'}
-                {'  '}<span className="k">blog</span>: <span className="s">"werlist99.blogspot.com"</span>
-                {'\n'}
-                {'  '}<span className="k">extensions</span>: <span className="s">"extefw99.blogspot.com"</span>
-                {'\n'}
-                <span className="k">currently_working_on</span>:{'\n'}
-                {'  '}- <span className="s">OmniSend Pro</span>
-                {'\n'}
-                {'  '}- <span className="s">WebExtensions for Mozilla AMO</span>
-                {'\n'}
-                <span className="k">fun_fact</span>: <span className="s">"I automate everything I do more than twice"</span>
+                <YamlBlock entries={aboutYaml} />
               </code>
             </pre>
           </div>
 
-          <div className="facts reveal" style={{ transitionDelay: '120ms' }}>
-            {facts.map((fact) => (
-              <div className="fact" key={fact.label}>
-                <div className="fact__label">{fact.label}</div>
-                <div className="fact__value">{fact.value}</div>
-                <div className="fact__hint">{fact.hint}</div>
-              </div>
-            ))}
+          <div>
+            <div className="facts reveal">
+              {facts.map((fact) => (
+                <div className="fact" key={fact.label}>
+                  <div className="fact__label">{fact.label}</div>
+                  <div className="fact__value">{fact.value}</div>
+                  <div className="fact__hint">{fact.hint}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="focus reveal" style={{ transitionDelay: '120ms' }}>
+              <FocusCard title="Interests" items={interests} tone="accent" />
+              <FocusCard title="Currently learning" items={learning} tone="violet" />
+            </div>
           </div>
         </div>
 
@@ -100,5 +143,29 @@ export function About() {
         </div>
       </div>
     </section>
+  )
+}
+
+function FocusCard({
+  title,
+  items,
+  tone,
+}: {
+  title: string
+  items: string[]
+  tone: 'accent' | 'violet'
+}) {
+  return (
+    <div className="focus-card" data-tone={tone}>
+      <h3>{title}</h3>
+      <ul>
+        {items.map((item) => (
+          <li key={item}>
+            <span aria-hidden="true">▸</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

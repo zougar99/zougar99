@@ -33,7 +33,6 @@ export const profile: Profile = {
   roles: [
     'Firefox Extension Developer',
     'Python Desktop App Developer',
-    'Automation Tinkerer',
     'Tech Blogger',
   ],
   links: [
@@ -76,10 +75,10 @@ export const skillGroups: SkillGroup[] = [
     items: ['Blogger', 'SEO', 'Technical writing', 'Content marketing'],
   },
   {
-    title: 'Messaging & APIs',
-    blurb: 'Multi-channel delivery pipelines for email, WhatsApp, SMS and Telegram.',
+    title: 'Open Source',
+    blurb: 'Sharing tools, scripts and projects on GitHub, and contributing back to the developer community.',
     icon: 'opensource',
-    items: ['SMTP / IMAP', 'Telegram Bot API', 'Twilio', 'WhatsApp', 'Webhooks'],
+    items: ['GitHub', 'Documentation', 'Automation scripts', 'Community'],
   },
 ]
 
@@ -210,8 +209,60 @@ export const writing: Writing[] = [
 ]
 
 export const facts = [
-  { label: 'Building since', value: '2025', hint: 'first public repo' },
-  { label: 'Based in', value: 'Morocco', hint: 'UTC+1' },
-  { label: 'Focus', value: 'Privacy & automation', hint: 'browser + desktop' },
+  { label: 'Currently working on', value: 'OmniSend Pro', hint: 'multi-channel messaging' },
+  { label: 'Learning', value: 'Advanced Python', hint: 'asyncio · packaging' },
+  { label: 'Interests', value: 'Algorithms & automation', hint: 'privacy-first tools' },
   { label: 'Fun fact', value: 'Automates anything twice', hint: 'rule of two' },
 ]
+
+/* ------------------------------------------------------------------ */
+/* About me, transcribed from the profile README                      */
+/* ------------------------------------------------------------------ */
+export type YamlEntry = {
+  key: string
+  value?: string
+  list?: string[]
+  map?: { key: string; value: string }[]
+}
+
+export const aboutYaml: YamlEntry[] = [
+  { key: 'name', value: 'WerList99' },
+  {
+    key: 'roles',
+    list: ['Firefox Extension Developer', 'Python Desktop App Developer', 'Tech Blogger'],
+  },
+  {
+    key: 'connect',
+    map: [
+      { key: 'telegram', value: '@werlist99' },
+      { key: 'tech_blog', value: 'werlist99.blogspot.com' },
+      { key: 'firefox_addons', value: 'addons.mozilla.org / 19705561' },
+      { key: 'extensions_hub', value: 'extefw99.blogspot.com' },
+      { key: 'github', value: 'github.com/zougar99' },
+    ],
+  },
+  {
+    key: 'currently_working_on',
+    list: [
+      'OmniSend Pro (multi-channel messaging tool)',
+      'Firefox WebExtensions for Mozilla AMO',
+      'Windows optimization guides',
+    ],
+  },
+  {
+    key: 'interests',
+    list: [
+      'Algorithms & data structures',
+      'Automation, scripting & developer tooling',
+      'Privacy-focused browser extensions',
+    ],
+  },
+  {
+    key: 'learning',
+    list: ['Advanced Python (asyncio, packaging)', 'Browser extension APIs & WebExtensions', 'SEO & content marketing'],
+  },
+  { key: 'fun_fact', value: 'I automate everything I do more than twice' },
+]
+
+export const listFromYaml = (key: string): string[] =>
+  aboutYaml.find((entry) => entry.key === key)?.list ?? []

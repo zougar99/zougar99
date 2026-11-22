@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <title>WerList99 — Firefox Extensions &amp; Python Apps</title>
+    <meta
+      name="description"
+      content="Portfolio of WerList99 (zougar99) — Firefox extension developer, Python desktop app developer and tech blogger. Explore 35+ live projects, stats and tools straight from GitHub."
+    />
+    <meta name="author" content="WerList99" />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WerList99 — Firefox Extensions & Python Apps" />
+    <meta
+      property="og:description"
+      content="Firefox extension maker, Python desktop app developer and tech blogger. Live project explorer powered by the GitHub API."
+    />
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/245860205?v=4" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var saved = localStorage.getItem('wl99:theme')
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches)
+          document.documentElement.dataset.theme = 'light'
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "WerList99",
+        "alternateName": "zougar99",
+        "jobTitle": "Firefox Extension Developer",
+        "url": "https://github.com/zougar99",
+        "sameAs": [
+          "https://github.com/zougar99",
+          "https://werlist99.blogspot.com/",
+          "https://addons.mozilla.org/en-US/firefox/user/19705561/",
+          "https://t.me/werlist99"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

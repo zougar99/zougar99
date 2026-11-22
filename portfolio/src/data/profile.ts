@@ -1,0 +1,217 @@
+export type Link = {
+  label: string
+  href: string
+  handle?: string
+  note?: string
+}
+
+export type Profile = {
+  username: string
+  name: string
+  tagline: string
+  bio: string
+  location: string
+  avatar: string
+  roles: string[]
+  links: Link[]
+}
+
+export const GITHUB_USER = 'zougar99'
+
+/**
+ * Everything here is content from the profile README, kept in one place so the
+ * site keeps working even if the GitHub API is rate-limited or offline.
+ */
+export const profile: Profile = {
+  username: GITHUB_USER,
+  name: 'WerList99',
+  tagline: 'Fix it, automate it, write about it.',
+  bio:
+    'I build privacy-first Firefox add-ons and Python desktop tools, then write about Windows performance and the things I automate along the way.',
+  location: 'Morocco',
+  avatar: 'https://avatars.githubusercontent.com/u/245860205?v=4',
+  roles: [
+    'Firefox Extension Developer',
+    'Python Desktop App Developer',
+    'Automation Tinkerer',
+    'Tech Blogger',
+  ],
+  links: [
+    { label: 'GitHub', href: 'https://github.com/zougar99', handle: '@zougar99' },
+    { label: 'Telegram', href: 'https://t.me/werlist99', handle: '@werlist99' },
+    { label: 'Tech blog', href: 'https://werlist99.blogspot.com/', handle: 'werlist99.blogspot.com' },
+    {
+      label: 'Firefox Add-ons',
+      href: 'https://addons.mozilla.org/en-US/firefox/user/19705561/',
+      handle: 'Mozilla AMO',
+    },
+    { label: 'Extensions Hub', href: 'https://extefw99.blogspot.com/', handle: 'extefw99.blogspot.com' },
+  ],
+}
+
+export type SkillGroup = {
+  title: string
+  blurb: string
+  icon: 'extensions' | 'blog' | 'python' | 'opensource'
+  items: string[]
+}
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: 'Firefox Extensions',
+    blurb: 'Privacy tools, productivity add-ons and browser utilities published on Mozilla AMO.',
+    icon: 'extensions',
+    items: ['WebExtensions', 'Manifest V3', 'AMO publishing', 'JavaScript', 'HTML/CSS'],
+  },
+  {
+    title: 'Python Development',
+    blurb: 'Desktop applications with CustomTkinter and PySide/PyQt, plus automation scripts and tooling.',
+    icon: 'python',
+    items: ['Python 3', 'CustomTkinter', 'PySide6 / PyQt', 'asyncio', 'packaging'],
+  },
+  {
+    title: 'Tech Blogging',
+    blurb: 'Windows optimisation guides, troubleshooting tutorials, software reviews and productivity tips.',
+    icon: 'blog',
+    items: ['Blogger', 'SEO', 'Technical writing', 'Content marketing'],
+  },
+  {
+    title: 'Messaging & APIs',
+    blurb: 'Multi-channel delivery pipelines for email, WhatsApp, SMS and Telegram.',
+    icon: 'opensource',
+    items: ['SMTP / IMAP', 'Telegram Bot API', 'Twilio', 'WhatsApp', 'Webhooks'],
+  },
+]
+
+export type StackItem = { name: string; color: string; short: string }
+
+export const stack: { title: string; items: StackItem[] }[] = [
+  {
+    title: 'Languages & frameworks',
+    items: [
+      { name: 'Python', color: '#3776AB', short: 'py' },
+      { name: 'JavaScript', color: '#F7DF1E', short: 'JS' },
+      { name: 'TypeScript', color: '#3178C6', short: 'TS' },
+      { name: 'HTML5', color: '#E34F26', short: 'H5' },
+      { name: 'CSS3', color: '#1572B6', short: 'C3' },
+      { name: 'Algorithms & DS', color: '#6366F1', short: '{}' },
+    ],
+  },
+  {
+    title: 'Tools & platforms',
+    items: [
+      { name: 'WebExtensions', color: '#FF7139', short: '🦊' },
+      { name: 'Windows', color: '#0078D6', short: '⊞' },
+      { name: 'Git', color: '#F05032', short: '⎇' },
+      { name: 'GitHub', color: '#8B949E', short: '⌂' },
+      { name: 'VS Code', color: '#007ACC', short: '⌘' },
+      { name: 'Blogger', color: '#FF5722', short: 'B' },
+    ],
+  },
+  {
+    title: 'Messaging & APIs',
+    items: [
+      { name: 'SMTP', color: '#DD4B39', short: '@' },
+      { name: 'Telegram API', color: '#2CA5E0', short: '✈' },
+      { name: 'WhatsApp API', color: '#25D366', short: '✆' },
+      { name: 'Twilio', color: '#F22F46', short: 'T' },
+      { name: 'IMAP', color: '#3B82F6', short: '✉' },
+      { name: 'REST APIs', color: '#22C55E', short: '⇄' },
+    ],
+  },
+]
+
+export type FeaturedProject = {
+  name: string
+  href: string
+  description: string
+  tech: string
+  meta: string
+  accent: string
+  emoji: string
+}
+
+export const featured: FeaturedProject[] = [
+  {
+    name: 'OmniSend Pro',
+    href: 'https://github.com/zougar99/omnisend-pro',
+    description:
+      'Multi-channel bulk messaging desktop app — email over SMTP, WhatsApp, SMS and Telegram from one queue, with send throttling and delivery reports.',
+    tech: 'Python · CustomTkinter',
+    meta: 'Flagship desktop tool',
+    accent: '#3B82F6',
+    emoji: '🚀',
+  },
+  {
+    name: 'MACalypse',
+    href: 'https://github.com/zougar99/MACalypse',
+    description:
+      'Network identity toolkit bundling 42 tools for Windows: MAC/IP rotation, Wi-Fi inspection and privacy helpers in one shell.',
+    tech: 'Python · Windows',
+    meta: '42 tools',
+    accent: '#22C55E',
+    emoji: '🛰️',
+  },
+  {
+    name: 'Email IMAP Checker',
+    href: 'https://github.com/zougar99/Email-IMAP-Checker',
+    description:
+      'High-performance email validation over IMAP with gevent workers, a GUI and a CLI — built for very large account lists.',
+    tech: 'Python · gevent',
+    meta: 'Most starred repo',
+    accent: '#F59E0B',
+    emoji: '📬',
+  },
+  {
+    name: 'Firefox Add-ons',
+    href: 'https://addons.mozilla.org/en-US/firefox/user/19705561/',
+    description:
+      'Privacy and productivity WebExtensions published on Mozilla AMO — disposable-email aliases, anti-spam guards and browser utilities.',
+    tech: 'WebExtensions · JavaScript',
+    meta: 'Published on AMO',
+    accent: '#FF7139',
+    emoji: '🦊',
+  },
+]
+
+export type Writing = {
+  title: string
+  href: string
+  description: string
+  tag: string
+  emoji: string
+}
+
+export const writing: Writing[] = [
+  {
+    title: 'werlist99.blogspot.com',
+    href: 'https://werlist99.blogspot.com/',
+    description:
+      'Windows optimisation guides, troubleshooting walkthroughs, software reviews and productivity tips — written from real fixing sessions.',
+    tag: 'Tech blog',
+    emoji: '✍️',
+  },
+  {
+    title: 'Extensions Hub',
+    href: 'https://extefw99.blogspot.com/',
+    description:
+      'A catalogue of my Firefox add-ons: what each one does, how to install it and the privacy choices behind it.',
+    tag: 'Add-on catalogue',
+    emoji: '🧩',
+  },
+  {
+    title: 'Mozilla AMO profile',
+    href: 'https://addons.mozilla.org/en-US/firefox/user/19705561/',
+    description:
+      'Every published extension, version history and reviews — the official listing on addons.mozilla.org.',
+    tag: 'Firefox Add-ons',
+    emoji: '🦊',
+  },
+]
+
+export const facts = [
+  { label: 'Building since', value: '2025', hint: 'first public repo' },
+  { label: 'Based in', value: 'Morocco', hint: 'UTC+1' },
+  { label: 'Focus', value: 'Privacy & automation', hint: 'browser + desktop' },
+  { label: 'Fun fact', value: 'Automates anything twice', hint: 'rule of two' },
+]

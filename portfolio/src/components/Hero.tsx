@@ -17,6 +17,13 @@ export function Hero({ data, loading }: Props) {
   const badgeState = loading ? 'loading' : live ? 'live' : 'snapshot'
   const badgeLabel = loading ? 'syncing…' : live ? 'live · github' : 'saved snapshot'
 
+  const socials = [
+    { link: profile.links[0], icon: <GitHubIcon /> },
+    { link: profile.links[2], icon: <PenIcon /> },
+    { link: profile.links[3], icon: <FirefoxIcon /> },
+    { link: profile.links[1], icon: <TelegramIcon /> },
+  ]
+
   return (
     <section className="hero" id="home">
       <div className="container hero__grid">
@@ -73,30 +80,18 @@ export function Hero({ data, loading }: Props) {
 
           <div className="hero__socials">
             <span>Find me on</span>
-            <a
-              className="social-link"
-              href={profile.links[0].href}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              <GitHubIcon /> GitHub
-            </a>
-            <a
-              className="social-link"
-              href="https://addons.mozilla.org/en-US/firefox/user/19705561/"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              <FirefoxIcon /> Mozilla AMO
-            </a>
-            <a
-              className="social-link"
-              href="https://extefw99.blogspot.com/"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              <PenIcon /> Extensions hub
-            </a>
+            {socials.map(({ link, icon }) => (
+              <a
+                className="social-link"
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                style={link.brand ? ({ '--social': link.brand } as CSSProperties) : undefined}
+              >
+                {icon} {link.label.replace('Tech blog', 'Blog')}
+              </a>
+            ))}
           </div>
         </div>
 

@@ -111,7 +111,7 @@ export function Projects({ data, loading, onRefresh }: Props) {
       <div className="container">
         <div className="section__head reveal">
           <div>
-            <span className="section__label">02 — projects</span>
+            <span className="section__label">03 — projects</span>
             <h2 className="section__title">
               Everything I&apos;ve shipped, <em>live from GitHub</em>.
             </h2>

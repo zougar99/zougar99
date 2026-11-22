@@ -8,7 +8,7 @@ export function Contact() {
         <div className="contact__card reveal">
           <div className="contact__inner">
             <span className="section__label" style={{ marginBottom: 0 }}>
-              06 — connect
+              07 — connect
             </span>
             <h2>Got a bug, a browser problem, or an idea worth automating?</h2>
             <p>

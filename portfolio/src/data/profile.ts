@@ -3,6 +3,7 @@ export type Link = {
   href: string
   handle?: string
   note?: string
+  brand?: string
 }
 
 export type Profile = {
@@ -37,14 +38,25 @@ export const profile: Profile = {
   ],
   links: [
     { label: 'GitHub', href: 'https://github.com/zougar99', handle: '@zougar99' },
-    { label: 'Telegram', href: 'https://t.me/werlist99', handle: '@werlist99' },
-    { label: 'Tech blog', href: 'https://werlist99.blogspot.com/', handle: 'werlist99.blogspot.com' },
+    { label: 'Telegram', href: 'https://t.me/werlist99', handle: '@werlist99', brand: '#2CA5E0' },
+    {
+      label: 'Tech blog',
+      href: 'https://werlist99.blogspot.com/',
+      handle: 'werlist99.blogspot.com',
+      brand: '#FF5722',
+    },
     {
       label: 'Firefox Add-ons',
       href: 'https://addons.mozilla.org/en-US/firefox/user/19705561/',
       handle: 'Mozilla AMO',
+      brand: '#FF7139',
     },
-    { label: 'Extensions Hub', href: 'https://extefw99.blogspot.com/', handle: 'extefw99.blogspot.com' },
+    {
+      label: 'Extensions Hub',
+      href: 'https://extefw99.blogspot.com/',
+      handle: 'extefw99.blogspot.com',
+      brand: '#4285F4',
+    },
   ],
 }
 
@@ -89,11 +101,12 @@ export const stack: { title: string; items: StackItem[] }[] = [
     title: 'Languages & frameworks',
     items: [
       { name: 'Python', color: '#3776AB', short: 'py' },
+      { name: 'Algorithms & DS', color: '#6366F1', short: '{}' },
       { name: 'JavaScript', color: '#F7DF1E', short: 'JS' },
-      { name: 'TypeScript', color: '#3178C6', short: 'TS' },
       { name: 'HTML5', color: '#E34F26', short: 'H5' },
       { name: 'CSS3', color: '#1572B6', short: 'C3' },
-      { name: 'Algorithms & DS', color: '#6366F1', short: '{}' },
+      { name: 'JSON', color: '#1F2937', short: '{}' },
+      { name: 'Markdown', color: '#334155', short: 'M' },
     ],
   },
   {
@@ -102,7 +115,7 @@ export const stack: { title: string; items: StackItem[] }[] = [
       { name: 'WebExtensions', color: '#FF7139', short: '🦊' },
       { name: 'Windows', color: '#0078D6', short: '⊞' },
       { name: 'Git', color: '#F05032', short: '⎇' },
-      { name: 'GitHub', color: '#8B949E', short: '⌂' },
+      { name: 'GitHub', color: '#24292F', short: '⌂' },
       { name: 'VS Code', color: '#007ACC', short: '⌘' },
       { name: 'Blogger', color: '#FF5722', short: 'B' },
     ],
@@ -114,8 +127,6 @@ export const stack: { title: string; items: StackItem[] }[] = [
       { name: 'Telegram API', color: '#2CA5E0', short: '✈' },
       { name: 'WhatsApp API', color: '#25D366', short: '✆' },
       { name: 'Twilio', color: '#F22F46', short: 'T' },
-      { name: 'IMAP', color: '#3B82F6', short: '✉' },
-      { name: 'REST APIs', color: '#22C55E', short: '⇄' },
     ],
   },
 ]
@@ -128,6 +139,8 @@ export type FeaturedProject = {
   meta: string
   accent: string
   emoji: string
+  repo?: string
+  cta: string
 }
 
 export const featured: FeaturedProject[] = [
@@ -135,41 +148,46 @@ export const featured: FeaturedProject[] = [
     name: 'OmniSend Pro',
     href: 'https://github.com/zougar99/omnisend-pro',
     description:
-      'Multi-channel bulk messaging desktop app — email over SMTP, WhatsApp, SMS and Telegram from one queue, with send throttling and delivery reports.',
-    tech: 'Python · CustomTkinter',
-    meta: 'Flagship desktop tool',
+      'Multi-channel bulk messaging — email over SMTP plus WhatsApp, SMS and Telegram from a single queue, with throttling and delivery reports.',
+    tech: 'Python',
+    meta: 'Flagship build',
     accent: '#3B82F6',
     emoji: '🚀',
+    repo: 'omnisend-pro',
+    cta: 'Open on GitHub',
   },
   {
-    name: 'MACalypse',
-    href: 'https://github.com/zougar99/MACalypse',
-    description:
-      'Network identity toolkit bundling 42 tools for Windows: MAC/IP rotation, Wi-Fi inspection and privacy helpers in one shell.',
-    tech: 'Python · Windows',
-    meta: '42 tools',
-    accent: '#22C55E',
-    emoji: '🛰️',
-  },
-  {
-    name: 'Email IMAP Checker',
-    href: 'https://github.com/zougar99/Email-IMAP-Checker',
-    description:
-      'High-performance email validation over IMAP with gevent workers, a GUI and a CLI — built for very large account lists.',
-    tech: 'Python · gevent',
-    meta: 'Most starred repo',
-    accent: '#F59E0B',
-    emoji: '📬',
-  },
-  {
-    name: 'Firefox Add-ons',
+    name: 'Firefox Extensions',
     href: 'https://addons.mozilla.org/en-US/firefox/user/19705561/',
     description:
-      'Privacy and productivity WebExtensions published on Mozilla AMO — disposable-email aliases, anti-spam guards and browser utilities.',
-    tech: 'WebExtensions · JavaScript',
+      'WebExtensions published on Mozilla AMO — privacy tools, productivity add-ons and browser utilities.',
+    tech: 'JavaScript',
     meta: 'Published on AMO',
     accent: '#FF7139',
     emoji: '🦊',
+    cta: 'View on AMO',
+  },
+  {
+    name: 'Tech Blog',
+    href: 'https://werlist99.blogspot.com/',
+    description:
+      'Windows optimization guides, troubleshooting tutorials, software reviews and productivity tips.',
+    tech: 'Blogger',
+    meta: 'werlist99.blogspot.com',
+    accent: '#FF5722',
+    emoji: '✍️',
+    cta: 'Read the blog',
+  },
+  {
+    name: 'Extensions Hub',
+    href: 'https://extefw99.blogspot.com/',
+    description:
+      'Firefox add-ons catalogue and documentation — what each extension does, how to install it and why it exists.',
+    tech: 'Web',
+    meta: 'extefw99.blogspot.com',
+    accent: '#4285F4',
+    emoji: '📦',
+    cta: 'Browse the hub',
   },
 ]
 

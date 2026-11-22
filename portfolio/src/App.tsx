@@ -1,6 +1,7 @@
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Featured } from './components/Featured'
+import { GithubStats } from './components/GithubStats'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
@@ -30,9 +31,10 @@ export default function App() {
         <Hero data={data} loading={loading} />
         <Stats data={data} />
         <About />
-        <Projects data={data} loading={loading} onRefresh={refresh} />
-        <Featured />
         <Stack data={data} />
+        <Projects data={data} loading={loading} onRefresh={refresh} />
+        <Featured data={data} />
+        <GithubStats data={data} />
         <Writing />
         <Contact />
       </main>

@@ -13,7 +13,7 @@ export function Stack({ data }: Props) {
       <div className="container">
         <div className="section__head reveal">
           <div>
-            <span className="section__label">04 — stack</span>
+            <span className="section__label">02 — stack</span>
             <h2 className="section__title">
               Tools I reach for <em>every day</em>.
             </h2>

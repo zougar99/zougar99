@@ -7,7 +7,7 @@ export function Writing() {
       <div className="container">
         <div className="section__head reveal">
           <div>
-            <span className="section__label">05 — writing</span>
+            <span className="section__label">06 — writing</span>
             <h2 className="section__title">
               I write down the fix <em>before I forget it</em>.
             </h2>

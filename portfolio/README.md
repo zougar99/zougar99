@@ -18,6 +18,9 @@ content of the profile README — Firefox extensions, Python desktop apps and th
   sort by stars or recency, and load more in pages of nine. Press `/` (or `⌘K` / `Ctrl+K`) to jump
   straight to search.
 - **Profile card** — avatar, repo/star/follower counters and a live top-languages bar.
+- **README parity** — every section of the profile README has an equivalent: About Me (YAML), What I
+  Do, Tech Stack, Featured Projects, GitHub Stats, a 12-week activity map, Highlights and profile
+  views in the footer.
 - **Dark & light themes** — respects `prefers-color-scheme`, remembers your choice, and applies it
   before first paint.
 - **Accessible & responsive** — semantic landmarks, keyboard support, visible focus rings, skip link
@@ -59,7 +62,8 @@ portfolio/
 ├── public/favicon.svg
 ├── src/
 │   ├── App.tsx                # page composition
-│   ├── components/            # Nav, Hero, Stats, About, Projects, Featured, Stack, Writing, Contact…
+│   ├── components/            # Nav, Hero, Stats, About, Stack, Projects, Featured,
+│   │                          # GithubStats, Writing, Contact, Footer, Icons
 │   ├── data/
 │   │   ├── profile.ts         # copy, links, skills, featured projects (from the README)
 │   │   └── repos.snapshot.json# offline fallback of the 36 public repos
@@ -72,7 +76,8 @@ portfolio/
 ## Editing content
 
 Almost everything user-facing lives in **`src/data/profile.ts`**: the hero copy, roles for the
-typewriter, links, skill groups, featured projects and blog cards. Repository cards are generated from
+typewriter, links, the `about_me.yml` block, skill groups, the exact README tech stack, featured
+projects and blog cards. Repository cards are generated from
 GitHub, so new repos appear automatically — the bundled snapshot only matters for offline/first-load
 fallback. Refresh it with:
 
@@ -80,6 +85,10 @@ fallback. Refresh it with:
 curl -s "https://api.github.com/users/zougar99/repos?per_page=100&sort=updated" \
   > src/data/repos.raw.json   # then trim the fields listed in src/lib/github.ts
 ```
+
+## Section order (mirrors the README)
+
+`Hero → Highlights → About Me → Tech Stack → Projects → Featured → GitHub Stats → Writing → Connect`
 
 ## Notes
 

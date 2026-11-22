@@ -4,12 +4,11 @@ import { useActiveSection, useScrollState, type Theme } from '../hooks/useUi'
 import { ArrowUpRight, CloseIcon, GitHubIcon, MenuIcon, MoonIcon, SunIcon, TelegramIcon } from './Icons'
 
 const links = [
-  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Projects' },
   { id: 'stack', label: 'Stack' },
+  { id: 'work', label: 'Projects' },
+  { id: 'stats', label: 'Stats' },
   { id: 'writing', label: 'Writing' },
-  { id: 'contact', label: 'Connect' },
 ]
 
 type Props = { theme: Theme; onToggleTheme: () => void }

@@ -91,6 +91,7 @@ fun_fact: "I automate everything I do more than twice"
 | 🦊 | **Firefox Extensions** | WebExtensions published on Mozilla AMO | ![JS](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) | [View on AMO](https://addons.mozilla.org/en-US/firefox/user/19705561/) |
 | ✍️ | [**Tech Blog**](https://werlist99.blogspot.com/) | Windows optimization & troubleshooting guides | ![Blogger](https://img.shields.io/badge/-Blogger-FF5722?style=flat&logo=blogger&logoColor=white) | — |
 | 📦 | [**Extensions Hub**](https://extefw99.blogspot.com/) | Firefox add-ons catalog & documentation | ![Web](https://img.shields.io/badge/-Web-4285F4?style=flat&logo=google-chrome&logoColor=white) | — |
+| 📱 | [**Aman (أمان)**](./aman/README.md) | Native Android app (Kotlin + Compose): phone alarm, camera monitor, private vault, Wi-Fi check | ![Kotlin](https://img.shields.io/badge/-Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white) | — |
 
 ---
 

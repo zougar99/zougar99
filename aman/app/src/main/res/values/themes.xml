@@ -1,0 +1,7 @@
+<resources>
+    <!-- Base theme for the Compose app. Colors and typography are defined in
+         Kotlin (ui/theme/Theme.kt); this theme only provides the window style. -->
+    <style name="Theme.Aman" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

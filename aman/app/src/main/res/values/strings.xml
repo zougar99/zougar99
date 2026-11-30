@@ -1,0 +1,21 @@
+<resources>
+    <!-- Default UI language: Arabic. Edit these strings to change the UI text.
+         English translations live in values-en/strings.xml. -->
+
+    <string name="app_name">أمان</string>
+
+    <string name="feature_alarm_title">منبّه الهاتف</string>
+    <string name="feature_alarm_subtitle">حماية هاتفك من السرقة أو الحركة غير المعتادة</string>
+
+    <string name="feature_camera_title">مراقبة بالكاميرا</string>
+    <string name="feature_camera_subtitle">مراقبة محلية لمكان تملكه أو لديك إذن لمراقبته</string>
+
+    <string name="feature_vault_title">خزنة خاصة</string>
+    <string name="feature_vault_subtitle">حفظ الصور والملفات مشفّرة على جهازك</string>
+
+    <string name="feature_wifi_title">فحص الواي فاي</string>
+    <string name="feature_wifi_subtitle">معلومات عن شبكتك المحلية وأجهزتها</string>
+
+    <string name="placeholder_coming_soon">هذه الميزة قيد التطوير وستُضاف في خطوة لاحقة.</string>
+    <string name="action_back">رجوع</string>
+</resources>

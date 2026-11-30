@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Data extraction rules for Android 12 and above. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- No special rules yet: the base app stores no user data.
+             Future features (e.g. Private Vault) must review this file and
+             exclude sensitive files from cloud backup. -->
+    </cloud-backup>
+    <device-transfer>
+        <!-- Device-to-device transfer follows the same rules as cloud backup. -->
+    </device-transfer>
+</data-extraction-rules>

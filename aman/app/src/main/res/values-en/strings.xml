@@ -1,0 +1,20 @@
+<resources>
+    <!-- English translations of the default Arabic strings. -->
+
+    <string name="app_name">Aman</string>
+
+    <string name="feature_alarm_title">Phone Alarm</string>
+    <string name="feature_alarm_subtitle">Protect your phone against theft or unusual movement</string>
+
+    <string name="feature_camera_title">Camera Monitor</string>
+    <string name="feature_camera_subtitle">Local monitoring of a place you own or have permission to monitor</string>
+
+    <string name="feature_vault_title">Private Vault</string>
+    <string name="feature_vault_subtitle">Store photos and files encrypted on your device</string>
+
+    <string name="feature_wifi_title">Wi-Fi Check</string>
+    <string name="feature_wifi_subtitle">Information about your local network and its devices</string>
+
+    <string name="placeholder_coming_soon">This feature is under development and will be added in a later step.</string>
+    <string name="action_back">Back</string>
+</resources>

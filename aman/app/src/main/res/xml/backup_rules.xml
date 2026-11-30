@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup rules for Android 11 and below (fullBackupContent). -->
+<full-backup-content>
+    <!-- No special rules yet: the base app stores no user data.
+         Future features (e.g. Private Vault) must review this file and
+         exclude sensitive files from cloud backup. -->
+</full-backup-content>

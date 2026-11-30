@@ -1,0 +1,14 @@
+# Gradle
+.gradle/
+build/
+*/build/
+
+# Local SDK / IDE settings
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Keystore files (never commit signing keys)
+*.jks
+*.keystore

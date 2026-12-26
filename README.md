@@ -76,7 +76,7 @@ fun_fact: "I automate everything I do more than twice"
 - 📦 **41** public projects · ⭐ **42** stars · 🍴 **3** forks
 - 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 2 days ago
 - 💻 Mostly **Python** (23 repos)
-- 📝 Latest post: **[🧹 Clean Install Windows 11 26H2: Step-by-Step (No Data Loss)](https://werlist99.blogspot.com/2026/11/clean-install-windows-11-26h2-step-by.html)** · 07 Dec 2026
+- 📝 Latest posts: **[werlist99.blogspot.com](https://werlist99.blogspot.com/)**
 
 </td>
 </tr>
@@ -177,6 +177,25 @@ Three projects that show how I work — pick one and read the code:
 <a href="https://github.com/zougar99">
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zougar99&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6&langs_count=8" width="44%" alt="Top Languages"/>
 </a>
+
+</div>
+
+---
+
+## 🏅 Achievements
+
+<div align="center">
+
+<!-- ACHIEVEMENTS:START -->
+| | Achievement | Tier | Times |
+|:--:|:---|:---|:--:|
+| 🦈 | **[Pull Shark](https://github.com/zougar99?achievement=pull-shark&tab=achievements)** | 🥉 Bronze | ×2 |
+| 🤝 | **[Pair Extraordinaire](https://github.com/zougar99?achievement=pair-extraordinaire&tab=achievements)** | 🥉 Bronze | ×1 |
+| 🎯 | **[YOLO](https://github.com/zougar99?achievement=yolo&tab=achievements)** | 🥉 Bronze | ×1 |
+| ⚡ | **[Quickdraw](https://github.com/zougar99?achievement=quickdraw&tab=achievements)** | 🥉 Bronze | ×1 |
+
+<sub>🎖️ Read from [github.com/zougar99?tab=achievements](https://github.com/zougar99?tab=achievements) and refreshed automatically.</sub>
+<!-- ACHIEVEMENTS:END -->
 
 </div>
 

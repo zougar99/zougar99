@@ -3,6 +3,12 @@
 </div>
 
 <div align="center">
+  <a href="https://github.com/zougar99">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=3B82F6&center=true&vCenter=true&width=620&lines=Firefox+Extension+Developer;Python+Desktop+App+Developer;Tech+Blogger+%26+Content+Creator;I+automate+everything+I+do+more+than+twice" alt="Typing SVG — Firefox extensions, Python desktop apps, tech blogging" />
+  </a>
+</div>
+
+<div align="center">
   <a href="https://github.com/zougar99"><img src="https://img.shields.io/badge/GitHub-@zougar99-181717?style=flat-square&logo=github&logoColor=white"/></a>
   <a href="https://werlist99.blogspot.com/"><img src="https://img.shields.io/badge/Blog-werlist99-FF5722?style=flat-square&logo=blogger&logoColor=white"/></a>
   <a href="https://addons.mozilla.org/en-US/firefox/user/19705561/"><img src="https://img.shields.io/badge/Firefox%20Add--ons-AMO-FF7139?style=flat-square&logo=firefox&logoColor=white"/></a>
@@ -13,18 +19,25 @@
 
 ## 👨‍💻 About Me
 
+<div align="center">
+
+![Firefox Extensions](https://img.shields.io/badge/Firefox%20Extensions-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)
+![Python Desktop Apps](https://img.shields.io/badge/Python%20Desktop%20Apps-3776AB?style=flat-square&logo=python&logoColor=white)
+![Tech Blogger](https://img.shields.io/badge/Tech%20Blogger-FF5722?style=flat-square&logo=blogger&logoColor=white)
+![Open Source](https://img.shields.io/badge/Open%20Source-3B82F6?style=flat-square&logo=github&logoColor=white)
+
+</div>
+
+I build **Firefox extensions** that give people back control of their browser, **Python desktop tools** that
+replace boring manual work, and I write up the **Windows fixes** I run into along the way. If a task needs
+doing more than twice, it gets automated.
+
 ```yaml
 name: WerList99
 roles:
   - Firefox Extension Developer
   - Python Desktop App Developer
   - Tech Blogger & Content Creator
-connect:
-  telegram: "@werlist99 — https://t.me/werlist99"
-  tech_blog: "https://werlist99.blogspot.com/"
-  firefox_addons_mozilla_amo: "https://addons.mozilla.org/en-US/firefox/user/19705561/"
-  extensions_hub: "https://extefw99.blogspot.com/"
-  github: "https://github.com/zougar99"
 currently_working_on:
   - OmniSend Pro (multi-channel messaging tool)
   - Firefox WebExtensions for Mozilla AMO
@@ -40,19 +53,68 @@ learning:
 fun_fact: "I automate everything I do more than twice"
 ```
 
+<!-- ABOUT:START -->
+<table>
+<tr>
+<td width="56%" valign="top">
+
+**🔭 Currently building**
+
+- **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** — Smart Savings - native Android finance app (Kotlin/Compose) with Google Drive sync, OCR…
+  <sub>Kotlin · pushed 2 days ago</sub>
+- **[aegis-one-antivirus](https://github.com/zougar99/aegis-one-antivirus)** — Aegis One Antivirus - Windows security prototype: PySide6 UI, local scan/quarantine…
+  <sub>Python · pushed 21 days ago</sub>
+- **[YouTube-Shorts-Flow](https://github.com/zougar99/YouTube-Shorts-Flow)** — Automated YouTube Shorts pipeline — chain analysis, clipping, and OAuth publishing with…
+  <sub>JavaScript · pushed 22 days ago</sub>
+
+</td>
+<td width="44%" valign="top">
+
+**📊 By the numbers**
+
+- 🟢 **1,175** contributions in the last year
+- 📦 **41** public projects · ⭐ **42** stars · 🍴 **3** forks
+- 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 2 days ago
+- 💻 Mostly **Python** (22 repos)
+- 📝 Latest posts: **[werlist99.blogspot.com](https://werlist99.blogspot.com/)**
+
+</td>
+</tr>
+</table>
+<!-- ABOUT:END -->
+
 ---
 
-## 🚀 What I Do
+## 🚀 Start here
 
-| 🦊 **Firefox Extensions** | ✍️ **Tech Blogging** |
-|:---|:---|
-| Building and publishing WebExtensions on Mozilla AMO. Privacy tools, productivity add-ons, and browser utilities. | Windows optimization guides, troubleshooting tutorials, software reviews, and productivity tips. |
-| 🐍 **Python Development** | 📦 **Open Source** |
-| Desktop applications with CustomTkinter, automation scripts, bulk messaging tools, and utilities. | Sharing tools, scripts, and projects on GitHub. Contributing to the developer community. |
+Three projects that show how I work — pick one and read the code:
+
+| | Project | Why start here |
+|:--:|:---|:---|
+| 🚀 | **[OmniSend Pro](https://github.com/zougar99/omnisend-pro)**<br>`Python · CustomTkinter` | My biggest desktop build: one queue for email, WhatsApp, SMS and Telegram, with throttling and delivery reports. |
+| 🦊 | **[Zephyr Mail](https://github.com/zougar99/Zephyr-Mail)**<br>`WebExtension` | The clearest example of how I think about privacy: disposable aliases, anti-spam and zero server round-trips. |
+| 📬 | **[Email IMAP Checker](https://github.com/zougar99/Email-IMAP-Checker)**<br>`Python · gevent` | The most starred one — high-performance IMAP validation with both a GUI and a CLI. |
+
+<p align="center"><sub>Everything else is auto-ranked below ↓</sub></p>
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ What I can build for you
+
+| | I build | Details |
+|:--:|:---|:---|
+| 🦊 | **Firefox extensions** | Manifest V3 add-ons, privacy tooling, content scripts, storage sync — from first line to AMO publishing. |
+| 🐍 | **Python desktop apps** | CustomTkinter / PySide6 interfaces over real workflows: SQLite, PDF invoices, automation, packaging to .exe. |
+| 🔁 | **Automation & messaging** | SMTP/IMAP pipelines, Telegram bots, WhatsApp/SMS routing, bulk senders with retries and reporting. |
+| 🧰 | **Fix & document** | Windows performance work, troubleshooting guides, and the write-up that makes the fix reusable. |
+
+<p align="center">
+  <a href="https://t.me/werlist99"><b>💬 Tell me what you need → @werlist99</b></a>
+</p>
+
+---
+
+## 🧰 Tech Stack
 
 <div align="center">
 
@@ -83,14 +145,13 @@ fun_fact: "I automate everything I do more than twice"
 
 ---
 
-## 📌 Featured Projects
+## 🦊 Firefox Add-ons
 
-| # | Project | Description | Tech | Stars |
-|---|---------|-------------|------|-------|
-| 🚀 | [**OmniSend Pro**](https://github.com/zougar99/omnisend-pro) | Multi-channel bulk messaging (Email, WhatsApp, SMS, Telegram) | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat&logo=python&logoColor=white) | ![Stars](https://img.shields.io/github/stars/zougar99/omnisend-pro?style=flat&color=yellow) |
-| 🦊 | **Firefox Extensions** | WebExtensions published on Mozilla AMO | ![JS](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) | [View on AMO](https://addons.mozilla.org/en-US/firefox/user/19705561/) |
-| ✍️ | [**Tech Blog**](https://werlist99.blogspot.com/) | Windows optimization & troubleshooting guides | ![Blogger](https://img.shields.io/badge/-Blogger-FF5722?style=flat&logo=blogger&logoColor=white) | — |
-| 📦 | [**Extensions Hub**](https://extefw99.blogspot.com/) | Firefox add-ons catalog & documentation | ![Web](https://img.shields.io/badge/-Web-4285F4?style=flat&logo=google-chrome&logoColor=white) | — |
+<!-- AMO:START -->
+_Add-ons are listed straight from the Mozilla Add-ons API._
+
+**[See every published add-on on addons.mozilla.org →](https://addons.mozilla.org/en-US/firefox/user/19705561/)**
+<!-- AMO:END -->
 
 ---
 
@@ -99,46 +160,98 @@ fun_fact: "I automate everything I do more than twice"
 <div align="center">
 
 <a href="https://github.com/zougar99">
-  <img src="https://github-readme-stats.vercel.app/api?username=zougar99&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6&icon_color=3B82F6" width="48%" alt="GitHub Stats"/>
+  <img src="https://github-readme-stats.vercel.app/api?username=zougar99&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6&icon_color=3B82F6&count_private=true" width="48%" alt="GitHub Stats"/>
 </a>
 <a href="https://github.com/zougar99">
   <img src="https://streak-stats.demolab.com?user=zougar99&theme=tokyonight&hide_border=true&background=0D1117&ring=3B82F6&fire=FF6B6B&currStreakLabel=3B82F6" width="48%" alt="GitHub Streak"/>
 </a>
 
 <a href="https://github.com/zougar99">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zougar99&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6" width="40%" alt="Top Languages"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zougar99&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6&langs_count=8" width="44%" alt="Top Languages"/>
 </a>
 
 </div>
 
 ---
 
-## 📈 Activity Graph
+## 🧊 3D Contribution Graph
 
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=zougar99&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=3B82F6&line=3B82F6&point=FF6B6B)](https://github.com/zougar99)
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
+    <img alt="My year of contributions rendered in 3D" src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" />
+  </picture>
+  <sub>🧊 Rendered from my contribution calendar every day — GitHub Actions · yoshi389111/github-profile-3d-contrib</sub>
+</div>
 
 ---
 
-## ✨ Highlights
+## 📦 Open-source projects
+
+<!-- PROJECTS:START -->
+| Project | What it does | Stack | Stars |
+|:---|:---|:---|--:|
+| **[`Email-IMAP-Checker`](https://github.com/zougar99/Email-IMAP-Checker)** | Professional, high-performance email validation tool with IMAP… | Python | ⭐ 5 |
+| **[`MACalypse`](https://github.com/zougar99/MACalypse)** | MACalypse - Network Identity Toolkit with 42 tools for Windows | Python | ⭐ 4 |
+| **[`traffic-bot`](https://github.com/zougar99/traffic-bot)** | 🚦 Desktop traffic lab — Selenium Chrome sessions, proxy rotation… | JavaScript | ⭐ 2 |
+| **[`d-tools-kit`](https://github.com/zougar99/d-tools-kit)** | All-in-one toolkit: CC Checker, BIN Lookup, VCC Detector & Server… | PHP | ⭐ 2 |
+| **[`aegis-one-antivirus`](https://github.com/zougar99/aegis-one-antivirus)** | Aegis One Antivirus - Windows security prototype: PySide6 UI, local… | Python | ⭐ 1 |
+| **[`YouTube-Shorts-Flow`](https://github.com/zougar99/YouTube-Shorts-Flow)** | Automated YouTube Shorts pipeline — chain analysis, clipping, and… | JavaScript | ⭐ 1 |
+| **[`canaryguard`](https://github.com/zougar99/canaryguard)** | OpenCanary honeypot ops: live dashboard, Telegram alerts, secret… | Python | ⭐ 1 |
+| **[`Telegram-Finance-Bot`](https://github.com/zougar99/Telegram-Finance-Bot)** | 🤖 Telegram Finance Bot with AI — Track income/expenses via chat… | Python | ⭐ 1 |
+<!-- PROJECTS:END -->
+
+---
+
+## 📝 Latest from the blog
+
+<!-- BLOG:START -->
+- 📚 **[All posts on werlist99.blogspot.com](https://werlist99.blogspot.com/)** — refreshed automatically from the blog RSS feed.
+<!-- BLOG:END -->
+
+<p align="center">
+  <a href="https://werlist99.blogspot.com/"><b>Read the blog →</b></a> ·
+  <a href="https://extefw99.blogspot.com/">Extensions Hub</a> ·
+  <a href="https://addons.mozilla.org/en-US/firefox/user/19705561/">Firefox Add-ons</a>
+</p>
+
+---
+
+## 🧠 How I work
+
+- **Fix it, automate it, write about it.** Every tool here started as a problem I hit myself.
+- **Local-first by default.** Extensions and desktop apps keep data on your machine — no account, no telemetry.
+- **Small and sharp.** One job per tool, no dashboards nobody asked for.
+- **Ship, then document.** If it isn't written down, it didn't happen.
+
+---
+
+## 📫 Let's connect
 
 <div align="center">
 
-![Stars](https://img.shields.io/badge/Stars%20Earned-43-FFD700?style=for-the-badge&logo=github&logoColor=white)
-![Repos](https://img.shields.io/badge/Public%20Repos-29-3B82F6?style=for-the-badge&logo=github&logoColor=white)
-![Followers](https://img.shields.io/badge/Followers-0-lightgrey?style=for-the-badge&logo=github&logoColor=white)
-![Commits](https://img.shields.io/badge/Contributions-100%2B-success?style=for-the-badge&logo=github&logoColor=white)
+| Platform | Where |
+|:---|:---|
+| 💬 **Telegram** | [@werlist99](https://t.me/werlist99) — fastest way to reach me |
+| 🦊 **Firefox Add-ons** | [addons.mozilla.org/user/19705561](https://addons.mozilla.org/en-US/firefox/user/19705561/) |
+| ✍️ **Tech blog** | [werlist99.blogspot.com](https://werlist99.blogspot.com/) — Windows guides & fixes |
+| 📦 **Extensions Hub** | [extefw99.blogspot.com](https://extefw99.blogspot.com/) — add-ons catalogue |
+| 🐙 **GitHub** | [github.com/zougar99](https://github.com/zougar99) |
 
 </div>
 
 ---
 
----
-
-## 🏆 GitHub Trophies
+## 👁️ Visitors
 
 <div align="center">
 
-[![Trophies](https://github-profile-trophy.vercel.app/?username=zougar99&theme=tokyonight&no-frame=true&no-bg=true&column=7)](https://github.com/zougar99)
+| 👁️ Profile views | 👥 Followers |
+|:--:|:--:|
+| [![Profile views](https://komarev.com/ghpvc/?username=zougar99&color=blueviolet&style=for-the-badge&label=PROFILE+VIEWS)](https://github.com/zougar99) | [![Followers](https://img.shields.io/github/followers/zougar99?style=for-the-badge&logo=github&logoColor=white&label=FOLLOWERS&color=3B82F6)](https://github.com/zougar99?tab=followers) |
+
+<sub>👋 Thanks for stopping by — the counter is live and updates on every visit.</sub>
 
 </div>
 
@@ -147,8 +260,6 @@ fun_fact: "I automate everything I do more than twice"
 <div align="center">
 
 > 💡 *"Fix it, automate it, write about it."*
-
-![Profile Views](https://komarev.com/ghpvc/?username=zougar99&color=blueviolet&style=for-the-badge&label=PROFILE+VIEWS)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" width="100%"/>
 

@@ -2,7 +2,7 @@
 """Refresh the dynamic blocks of the profile README.
 
 Everything between the `<!-- ABOUT:START -->` / `<!-- PROJECTS:START -->` /
-`<!-- AMO:START -->` / `<!-- BLOG:START -->` markers is
+`<!-- ACHIEVEMENTS:START -->` / `<!-- BLOG:START -->` markers is
 regenerated from live data:
 
 * GitHub REST API  -> public repos, stars, forks, followers, top language
@@ -35,9 +35,6 @@ README = os.environ.get("README_PATH", "README.md")
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
 API = "https://api.github.com"
-AMO_API = "https://addons.mozilla.org/api/v5/addons/search/"
-AMO_AUTHOR_ID = os.environ.get("AMO_AUTHOR_ID", "19705561")
-AMO_USERNAME = os.environ.get("AMO_USERNAME", "werlist99")
 PROFILE_HTML = f"https://github.com/{USER}?tab=achievements"
 UA = "werlist99-readme-bot/1.0"
 
@@ -301,86 +298,6 @@ def about_block(user: dict, repos: list[dict], contributions: int | None, posts:
     )
 
 
-def number_short(value: int | float | None) -> str:
-    if value is None:
-        return "—"
-    value = int(value)
-    if value >= 1_000_000:
-        return f"{value / 1_000_000:.1f}M".replace(".0", "")
-    if value >= 1_000:
-        return f"{value / 1_000:.1f}k".replace(".0", "")
-    return str(value)
-
-
-def localized(value) -> str:
-    """AMO returns either a plain string or a {"en-US": "..."} map."""
-    if isinstance(value, dict):
-        raw = value.get("en-US") or next(iter(value.values()), "") or ""
-    else:
-        raw = value or ""
-    return html.unescape(str(raw))
-
-
-def fetch_amo_addons() -> list[dict]:
-    """Public add-ons published by the account, newest first."""
-    attempts = [AMO_USERNAME, AMO_AUTHOR_ID] if AMO_USERNAME else [AMO_AUTHOR_ID]
-    for author in attempts:
-        query = urllib.parse.urlencode({"author": author, "page_size": 20, "app": "firefox"})
-        try:
-            payload = json.loads(request(f"{AMO_API}?{query}", headers={"Accept": "application/json"}))
-        except Exception as error:  # noqa: BLE001 - AMO is optional
-            log(f"AMO lookup for {author!r} failed: {error}")
-            continue
-        results = payload.get("results") or []
-        if results:
-            # Safety net: only keep add-ons whose author really is this account,
-            # in case the API ever ignores the author filter.
-            def is_mine(addon: dict) -> bool:
-                for owner in addon.get("authors") or []:
-                    url = str(owner.get("url") or "")
-                    name = str(owner.get("name") or "").lower()
-                    if AMO_AUTHOR_ID in url or (AMO_USERNAME and name == AMO_USERNAME.lower()):
-                        return True
-                return False
-
-            mine = sorted(
-                (addon for addon in results if is_mine(addon)),
-                key=lambda addon: addon.get("average_daily_users") or 0,
-                reverse=True,
-            )
-            if mine:
-                log(f"AMO: {len(mine)} add-ons for {author!r}")
-                return mine
-            log(f"AMO: results for {author!r} belong to other authors, skipping")
-        else:
-            log(f"AMO: no add-ons for {author!r}")
-    return []
-
-
-def amo_block(addons: list[dict]) -> str:
-    rows = [
-        "| Add-on | Users | Updated |",
-        "|:---|--:|--:|",
-    ]
-    for addon in addons:
-        name = localized(addon.get("name")) or addon.get("slug", "add-on")
-        summary = short_text(localized(addon.get("summary")), 64)
-        slug = addon.get("slug") or ""
-        url = (
-            "https://addons.mozilla.org/firefox/addon/"
-            + urllib.parse.quote(slug, safe="-_.~")
-            + "/"
-            if slug
-            else "https://addons.mozilla.org/"
-        )
-        rows.append(
-            f"| **[{clean_markdown(name)}]({url})**<br><sub>{summary}</sub> "
-            f"| {number_short(addon.get('average_daily_users'))} "
-            f"| {relative_time(addon.get('last_updated'))} |"
-        )
-    return "\n".join(rows)
-
-
 def projects_block(repos: list[dict], limit: int = 8) -> str:
     """Top public projects by stars, kept fresh from the GitHub API."""
     candidates = [
@@ -534,14 +451,6 @@ def main() -> int:
             changed = changed or updated
     except Exception as error:  # noqa: BLE001 - scraping is best effort
         log(f"achievements unavailable, keeping existing block: {error}")
-
-    try:
-        addons = fetch_amo_addons()
-        if addons:
-            readme, updated = replace_block(readme, "AMO", amo_block(addons))
-            changed = changed or updated
-    except Exception as error:  # noqa: BLE001 - AMO is optional
-        log(f"AMO data unavailable, keeping existing add-ons: {error}")
 
     if posts:
         readme, updated = replace_block(readme, "BLOG", blog_block(posts))

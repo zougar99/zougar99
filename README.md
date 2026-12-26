@@ -72,7 +72,7 @@ fun_fact: "I automate everything I do more than twice"
 
 **📊 By the numbers**
 
-- 🟢 **1,176** contributions in the last year
+- 🟢 **1,178** contributions in the last year
 - 📦 **41** public projects · ⭐ **42** stars · 🍴 **3** forks
 - 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 2 days ago
 - 💻 Mostly **Python** (23 repos)
@@ -150,14 +150,14 @@ Three projects that show how I work — pick one and read the code:
 <!-- AMO:START -->
 | Add-on | Users | Updated |
 |:---|--:|--:|
-| **[Tarjam Plus — ترجم](https://addons.mozilla.org/firefox/addon/tarjam-plus-ترجم/)**<br><sub>Tarjam Plus: 130+ languages, Darija/Moroccan Arabic ↔ French…</sub> | 48 | 8 months ago |
+| **[Tarjam Plus — ترجم](https://addons.mozilla.org/firefox/addon/tarjam-plus-%D8%AA%D8%B1%D8%AC%D9%85/)**<br><sub>Tarjam Plus: 130+ languages, Darija/Moroccan Arabic ↔ French…</sub> | 48 | 8 months ago |
 | **[Cookie Manager Pro](https://addons.mozilla.org/firefox/addon/cookie-manager-pro9/)**<br><sub>voir, créer, modifier et supprimer les cookies par site…</sub> | 11 | 8 months ago |
-| **[Zephyr Mail](https://addons.mozilla.org/firefox/addon/zephyr-mail/)**<br><sub>Free temp mail &amp; disposable email addresses. Create…</sub> | 5 | last month |
+| **[Zephyr Mail](https://addons.mozilla.org/firefox/addon/zephyr-mail/)**<br><sub>Free temp mail & disposable email addresses. Create aliases…</sub> | 5 | last month |
 | **[YouTube Ad Blocker & Tools](https://addons.mozilla.org/firefox/addon/youtube-ad-blocker-tools/)**<br><sub>Blocks YouTube and playlist ads (network layer) plus fast…</sub> | 3 | 3 days ago |
 | **[Password Generator Pro](https://addons.mozilla.org/firefox/addon/password-generator-pro1/)**<br><sub>Generate secure passwords, check password strength, and manage…</sub> | 2 | 9 months ago |
 | **[QR Code Tools](https://addons.mozilla.org/firefox/addon/qr-code-tools/)**<br><sub>Générateur de codes QR dans Firefox : URL, texte, Wi‑Fi, vCard…</sub> | 1 | 8 months ago |
 | **[Phishing Detector Pro](https://addons.mozilla.org/firefox/addon/fphishing-detector-pro/)**<br><sub>Real-time phishing detection, fake login alerts, and suspicious…</sub> | 1 | 8 months ago |
-| **[Aegis One](https://addons.mozilla.org/firefox/addon/aegis-one/)**<br><sub>Privacy &amp; sécurité dans Firefox : blocage traceurs/pubs…</sub> | 0 | 8 months ago |
+| **[Aegis One](https://addons.mozilla.org/firefox/addon/aegis-one/)**<br><sub>Privacy & sécurité dans Firefox : blocage traceurs/pubs…</sub> | 0 | 8 months ago |
 | **[Affiliate Offers Analyzer](https://addons.mozilla.org/firefox/addon/affiliate-offers-analyzer/)**<br><sub>تحليل عروض الأفلييت: إيميل، سوشيال، إعلانات، SEO، وجذب الناس…</sub> | 0 | 4 months ago |
 <!-- AMO:END -->
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Refresh the dynamic blocks of the profile README.
 
-Everything between the `<!-- HIGHLIGHTS:START -->` / `<!-- BLOG:START -->` markers is
+Everything between the `<!-- ABOUT:START -->` / `<!-- PROJECTS:START -->` /
+`<!-- AMO:START -->` / `<!-- BLOG:START -->` markers is
 regenerated from live data:
 
 * GitHub REST API  -> public repos, stars, forks, followers, top language

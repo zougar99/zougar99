@@ -53,7 +53,7 @@ export const fallbackUser: GithubUser = {
   public_repos: 39,
   followers: 3,
   following: 8,
-  location: 'Morocco',
+  location: null,
   blog: 'werlist99.blogspot.com',
   created_at: '2025-11-24T11:41:14Z',
   html_url: `https://github.com/${GITHUB_USER}`,

@@ -26,7 +26,6 @@
 ![Python Desktop Apps](https://img.shields.io/badge/Python%20Desktop%20Apps-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Tech Blogger](https://img.shields.io/badge/Tech%20Blogger-FF5722?style=flat-square&logo=blogger&logoColor=white)
 ![Open Source](https://img.shields.io/badge/Open%20Source-3B82F6?style=flat-square&logo=github&logoColor=white)
-![Morocco](https://img.shields.io/badge/Morocco-UTC%2B1-2CA5E0?style=flat-square&logo=googlemaps&logoColor=white)
 
 </div>
 
@@ -36,7 +35,6 @@ doing more than twice, it gets automated.
 
 ```yaml
 name: WerList99
-location: Morocco — UTC+1
 roles:
   - Firefox Extension Developer
   - Python Desktop App Developer

@@ -48,9 +48,9 @@ export function Hero({ data, loading }: Props) {
           </p>
 
           <p className="hero__lead">
-            I&apos;m <strong>WerList99</strong> — a developer from Morocco building privacy-first browser
-            extensions and desktop tools in Python, then writing about Windows performance and the things
-            I automate along the way.
+            I&apos;m <strong>WerList99</strong> — a developer building privacy-first browser extensions and
+            desktop tools in Python, then writing about Windows performance and the things I automate along
+            the way.
           </p>
 
           <div className="hero__actions">

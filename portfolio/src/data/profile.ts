@@ -11,7 +11,6 @@ export type Profile = {
   name: string
   tagline: string
   bio: string
-  location: string
   avatar: string
   roles: string[]
   links: Link[]
@@ -29,7 +28,6 @@ export const profile: Profile = {
   tagline: 'Fix it, automate it, write about it.',
   bio:
     'I build privacy-first Firefox add-ons and Python desktop tools, then write about Windows performance and the things I automate along the way.',
-  location: 'Morocco',
   avatar: 'https://avatars.githubusercontent.com/u/245860205?v=4',
   roles: [
     'Firefox Extension Developer',

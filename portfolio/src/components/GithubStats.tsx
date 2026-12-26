@@ -59,7 +59,7 @@ export function GithubStats({ data }: Props) {
     { label: 'Following', value: String(user.following) },
     { label: 'Most starred repo', value: topRepo ? `${topRepo.name} · ${topRepo.stargazers_count}★` : '—' },
     { label: 'On GitHub since', value: shortDate(user.created_at) },
-    { label: 'Based in', value: user.location ?? 'Morocco' },
+    ...(user.location ? [{ label: 'Based in', value: user.location }] : []),
   ]
 
   return (

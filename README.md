@@ -243,6 +243,20 @@ _Add-ons are listed straight from the Mozilla Add-ons API._
 
 ---
 
+## 👁️ Visitors
+
+<div align="center">
+
+| 👁️ Profile views | 👥 Followers |
+|:--:|:--:|
+| [![Profile views](https://komarev.com/ghpvc/?username=zougar99&color=blueviolet&style=for-the-badge&label=PROFILE+VIEWS)](https://github.com/zougar99) | [![Followers](https://img.shields.io/github/followers/zougar99?style=for-the-badge&logo=github&logoColor=white&label=FOLLOWERS&color=3B82F6)](https://github.com/zougar99?tab=followers) |
+
+<sub>👋 Thanks for stopping by — the counter is live and updates on every visit.</sub>
+
+</div>
+
+---
+
 <div align="center">
 
 > 💡 *"Fix it, automate it, write about it."*

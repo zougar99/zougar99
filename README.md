@@ -72,11 +72,11 @@ fun_fact: "I automate everything I do more than twice"
 
 **📊 By the numbers**
 
-- 🟢 **1,175** contributions in the last year
+- 🟢 **1,176** contributions in the last year
 - 📦 **41** public projects · ⭐ **42** stars · 🍴 **3** forks
 - 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 2 days ago
-- 💻 Mostly **Python** (22 repos)
-- 📝 Latest posts: **[werlist99.blogspot.com](https://werlist99.blogspot.com/)**
+- 💻 Mostly **Python** (23 repos)
+- 📝 Latest post: **[🧹 Clean Install Windows 11 26H2: Step-by-Step (No Data Loss)](https://werlist99.blogspot.com/2026/11/clean-install-windows-11-26h2-step-by.html)** · 07 Dec 2026
 
 </td>
 </tr>
@@ -148,9 +148,17 @@ Three projects that show how I work — pick one and read the code:
 ## 🦊 Firefox Add-ons
 
 <!-- AMO:START -->
-_Add-ons are listed straight from the Mozilla Add-ons API._
-
-**[See every published add-on on addons.mozilla.org →](https://addons.mozilla.org/en-US/firefox/user/19705561/)**
+| Add-on | Users | Updated |
+|:---|--:|--:|
+| **[Tarjam Plus — ترجم](https://addons.mozilla.org/firefox/addon/tarjam-plus-ترجم/)**<br><sub>Tarjam Plus: 130+ languages, Darija/Moroccan Arabic ↔ French…</sub> | 48 | 8 months ago |
+| **[Cookie Manager Pro](https://addons.mozilla.org/firefox/addon/cookie-manager-pro9/)**<br><sub>voir, créer, modifier et supprimer les cookies par site…</sub> | 11 | 8 months ago |
+| **[Zephyr Mail](https://addons.mozilla.org/firefox/addon/zephyr-mail/)**<br><sub>Free temp mail &amp; disposable email addresses. Create…</sub> | 5 | last month |
+| **[YouTube Ad Blocker & Tools](https://addons.mozilla.org/firefox/addon/youtube-ad-blocker-tools/)**<br><sub>Blocks YouTube and playlist ads (network layer) plus fast…</sub> | 3 | 3 days ago |
+| **[Password Generator Pro](https://addons.mozilla.org/firefox/addon/password-generator-pro1/)**<br><sub>Generate secure passwords, check password strength, and manage…</sub> | 2 | 9 months ago |
+| **[QR Code Tools](https://addons.mozilla.org/firefox/addon/qr-code-tools/)**<br><sub>Générateur de codes QR dans Firefox : URL, texte, Wi‑Fi, vCard…</sub> | 1 | 8 months ago |
+| **[Phishing Detector Pro](https://addons.mozilla.org/firefox/addon/fphishing-detector-pro/)**<br><sub>Real-time phishing detection, fake login alerts, and suspicious…</sub> | 1 | 8 months ago |
+| **[Aegis One](https://addons.mozilla.org/firefox/addon/aegis-one/)**<br><sub>Privacy &amp; sécurité dans Firefox : blocage traceurs/pubs…</sub> | 0 | 8 months ago |
+| **[Affiliate Offers Analyzer](https://addons.mozilla.org/firefox/addon/affiliate-offers-analyzer/)**<br><sub>تحليل عروض الأفلييت: إيميل، سوشيال، إعلانات، SEO، وجذب الناس…</sub> | 0 | 4 months ago |
 <!-- AMO:END -->
 
 ---
@@ -207,7 +215,13 @@ _Add-ons are listed straight from the Mozilla Add-ons API._
 ## 📝 Latest from the blog
 
 <!-- BLOG:START -->
-- 📚 **[All posts on werlist99.blogspot.com](https://werlist99.blogspot.com/)** — refreshed automatically from the blog RSS feed.
+- **[🧹 Clean Install Windows 11 26H2: Step-by-Step (No Data Loss)](https://werlist99.blogspot.com/2026/11/clean-install-windows-11-26h2-step-by.html)** · `07 Dec 2026`
+- **[🛡️ Best Free Antivirus for Windows 11 in 2027: Microsoft Defender vs Paid](https://werlist99.blogspot.com/2026/11/best-free-antivirus-for-windows-11-in.html)** · `25 Nov 2026`
+- **[📰 November 2026 Patch Tuesday: What Microsoft Fixed (and What It Broke)](https://werlist99.blogspot.com/2026/11/november-2026-patch-tuesday-what.html)** · `17 Nov 2026`
+- **[🔌 USB Device Not Recognized? Fix 'Unknown Device' in Windows 11](https://werlist99.blogspot.com/2026/11/usb-device-not-recognized-fix-unknown.html)** · `14 Nov 2026`
+- **[How to Force Install Any App from Microsoft Store Without Store (2026 Guide)](https://werlist99.blogspot.com/2026/11/how-to-force-install-any-app-from.html)** · `12 Nov 2026`
+
+<sub>🔄 Newest posts from the blog RSS feed — refreshed automatically.</sub>
 <!-- BLOG:END -->
 
 <p align="center">

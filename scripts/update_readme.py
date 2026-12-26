@@ -136,47 +136,6 @@ def fetch_contributions() -> int | None:
         return None
 
 
-def badge(label: str, message: str, color: str, logo: str | None = None) -> str:
-    label_q = urllib.parse.quote(label, safe="")
-    message_q = urllib.parse.quote(message, safe="")
-    url = f"https://img.shields.io/badge/{label_q}-{message_q}-{color}?style=for-the-badge"
-    if logo:
-        url += f"&logo={logo}&logoColor=white"
-    return f"![{label}]({url})"
-
-
-def highlights_block(user: dict, repos: list[dict], contributions: int | None) -> str:
-    stars = sum(repo.get("stargazers_count", 0) for repo in repos)
-    forks = sum(repo.get("forks_count", 0) for repo in repos)
-    languages = Counter(repo.get("language") for repo in repos if repo.get("language"))
-    top_language = languages.most_common(1)[0] if languages else (None, 0)
-
-    badges = [
-        badge("Stars Earned", str(stars), "FFD700", "github"),
-        badge("Public Repos", str(user.get("public_repos", len(repos))), "3B82F6", "github"),
-        badge("Followers", str(user.get("followers", 0)), "2CA5E0", "github"),
-        badge("Forks", str(forks), "6366F1", "git"),
-    ]
-    if contributions is not None:
-        badges.insert(3, badge("Contributions", str(contributions), "success", "git"))
-    if top_language[0]:
-        color = LANG_COLORS.get(top_language[0], "3776AB")
-        logo = LANG_LOGOS.get(top_language[0])
-        badges.append(badge("Top Language", top_language[0], color, logo))
-
-    return "\n".join(
-        [
-            '<div align="center">',
-            "",
-            "\n".join(badges),
-            "",
-            "<sub>🔄 Auto-refreshed from the GitHub API every 6 hours — no manual edits.</sub>",
-            "",
-            "</div>",
-        ]
-    )
-
-
 def clean_markdown(text: str) -> str:
     return text.replace("[", "(").replace("]", ")").replace("|", "\\|").strip()
 
@@ -395,24 +354,17 @@ def fetch_amo_addons() -> list[dict]:
 
 def amo_block(addons: list[dict]) -> str:
     rows = [
-        "| Add-on | Users | Rating | Updated |",
-        "|:---|--:|:--:|--:|",
+        "| Add-on | Users | Updated |",
+        "|:---|--:|--:|",
     ]
     for addon in addons:
         name = localized(addon.get("name")) or addon.get("slug", "add-on")
         summary = short_text(localized(addon.get("summary")), 64)
         slug = addon.get("slug") or ""
         url = f"https://addons.mozilla.org/firefox/addon/{slug}/" if slug else "https://addons.mozilla.org/"
-        ratings = addon.get("ratings") or {}
-        average = ratings.get("average")
-        count = ratings.get("count")
-        rating = f"★ {average:.1f}" if isinstance(average, (int, float)) and average else "—"
-        if count:
-            rating += f" ({count})"
         rows.append(
             f"| **[{clean_markdown(name)}]({url})**<br><sub>{summary}</sub> "
             f"| {number_short(addon.get('average_daily_users'))} "
-            f"| {rating} "
             f"| {relative_time(addon.get('last_updated'))} |"
         )
     return "\n".join(rows)
@@ -488,8 +440,6 @@ def main() -> int:
 
     if user is not None:
         readme, updated = replace_block(readme, "ABOUT", about_block(user, repos, contributions, posts))
-        changed = changed or updated
-        readme, updated = replace_block(readme, "HIGHLIGHTS", highlights_block(user, repos, contributions))
         changed = changed or updated
         readme, updated = replace_block(readme, "PROJECTS", projects_block(repos))
         changed = changed or updated

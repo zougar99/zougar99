@@ -13,7 +13,6 @@
   <a href="https://werlist99.blogspot.com/"><img src="https://img.shields.io/badge/Blog-werlist99-FF5722?style=flat-square&logo=blogger&logoColor=white"/></a>
   <a href="https://addons.mozilla.org/en-US/firefox/user/19705561/"><img src="https://img.shields.io/badge/Firefox%20Add--ons-AMO-FF7139?style=flat-square&logo=firefox&logoColor=white"/></a>
   <a href="https://t.me/werlist99"><img src="https://img.shields.io/badge/Telegram-@werlist99-2CA5E0?style=flat-square&logo=telegram&logoColor=white"/></a>
-  <a href="https://github.com/zougar99?tab=followers"><img src="https://img.shields.io/github/followers/zougar99?style=flat-square&logo=github&label=Followers&color=3B82F6"/></a>
 </div>
 
 ---
@@ -39,12 +38,6 @@ roles:
   - Firefox Extension Developer
   - Python Desktop App Developer
   - Tech Blogger & Content Creator
-connect:
-  telegram: "@werlist99 — https://t.me/werlist99"
-  tech_blog: "https://werlist99.blogspot.com/"
-  firefox_addons_mozilla_amo: "https://addons.mozilla.org/en-US/firefox/user/19705561/"
-  extensions_hub: "https://extefw99.blogspot.com/"
-  github: "https://github.com/zougar99"
 currently_working_on:
   - OmniSend Pro (multi-channel messaging tool)
   - Firefox WebExtensions for Mozilla AMO
@@ -92,17 +85,36 @@ fun_fact: "I automate everything I do more than twice"
 
 ---
 
-## 🚀 What I Do
+## 🚀 Start here
 
-| 🦊 **Firefox Extensions** | ✍️ **Tech Blogging** |
-|:---|:---|
-| Building and publishing WebExtensions on Mozilla AMO. Privacy tools, productivity add-ons, and browser utilities. | Windows optimization guides, troubleshooting tutorials, software reviews, and productivity tips. |
-| 🐍 **Python Development** | 📦 **Open Source** |
-| Desktop applications with CustomTkinter, automation scripts, bulk messaging tools, and utilities. | Sharing tools, scripts, and projects on GitHub. Contributing to the developer community. |
+Three projects that show how I work — pick one and read the code:
+
+| | Project | Why start here |
+|:--:|:---|:---|
+| 🚀 | **[OmniSend Pro](https://github.com/zougar99/omnisend-pro)**<br>`Python · CustomTkinter` | My biggest desktop build: one queue for email, WhatsApp, SMS and Telegram, with throttling and delivery reports. |
+| 🦊 | **[Zephyr Mail](https://github.com/zougar99/Zephyr-Mail)**<br>`WebExtension` | The clearest example of how I think about privacy: disposable aliases, anti-spam and zero server round-trips. |
+| 📬 | **[Email IMAP Checker](https://github.com/zougar99/Email-IMAP-Checker)**<br>`Python · gevent` | The most starred one — high-performance IMAP validation with both a GUI and a CLI. |
+
+<p align="center"><sub>Everything else is auto-ranked below ↓</sub></p>
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ What I can build for you
+
+| | I build | Details |
+|:--:|:---|:---|
+| 🦊 | **Firefox extensions** | Manifest V3 add-ons, privacy tooling, content scripts, storage sync — from first line to AMO publishing. |
+| 🐍 | **Python desktop apps** | CustomTkinter / PySide6 interfaces over real workflows: SQLite, PDF invoices, automation, packaging to .exe. |
+| 🔁 | **Automation & messaging** | SMTP/IMAP pipelines, Telegram bots, WhatsApp/SMS routing, bulk senders with retries and reporting. |
+| 🧰 | **Fix & document** | Windows performance work, troubleshooting guides, and the write-up that makes the fix reusable. |
+
+<p align="center">
+  <a href="https://t.me/werlist99"><b>💬 Tell me what you need → @werlist99</b></a>
+</p>
+
+---
+
+## 🧰 Tech Stack
 
 <div align="center">
 
@@ -133,17 +145,6 @@ fun_fact: "I automate everything I do more than twice"
 
 ---
 
-## 📌 Featured Projects
-
-| # | Project | Description | Tech | Stars |
-|---|---------|-------------|------|-------|
-| 🚀 | [**OmniSend Pro**](https://github.com/zougar99/omnisend-pro) | Multi-channel bulk messaging (Email, WhatsApp, SMS, Telegram) | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat&logo=python&logoColor=white) | ![Stars](https://img.shields.io/github/stars/zougar99/omnisend-pro?style=flat&color=yellow) |
-| 🦊 | **Firefox Extensions** | WebExtensions published on Mozilla AMO | ![JS](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) | [View on AMO](https://addons.mozilla.org/en-US/firefox/user/19705561/) |
-| ✍️ | [**Tech Blog**](https://werlist99.blogspot.com/) | Windows optimization & troubleshooting guides | ![Blogger](https://img.shields.io/badge/-Blogger-FF5722?style=flat&logo=blogger&logoColor=white) | [Read](https://werlist99.blogspot.com/) |
-| 📦 | [**Extensions Hub**](https://extefw99.blogspot.com/) | Firefox add-ons catalog & documentation | ![Web](https://img.shields.io/badge/-Web-4285F4?style=flat&logo=google-chrome&logoColor=white) | [Browse](https://extefw99.blogspot.com/) |
-
----
-
 ## 🦊 Firefox Add-ons
 
 <!-- AMO:START -->
@@ -171,20 +172,7 @@ _Add-ons are listed straight from the Mozilla Add-ons API._
 
 </div>
 
-## 📈 Activity Graph
-
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=zougar99&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=3B82F6&line=3B82F6&point=FF6B6B&custom_title=Contribution%20activity%20%E2%80%94%20last%2030%20days)](https://github.com/zougar99)
-
-## 🐍 Contribution Snake
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zougar99/zougar99/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zougar99/zougar99/output/github-snake.svg" />
-    <img alt="Animated snake eating my contribution graph" src="https://raw.githubusercontent.com/zougar99/zougar99/output/github-snake.svg" width="100%" />
-  </picture>
-  <sub>🐍 Generated daily from my contribution graph — GitHub Actions · Platane/snk</sub>
-</div>
+---
 
 ## 🧊 3D Contribution Graph
 
@@ -194,7 +182,7 @@ _Add-ons are listed straight from the Mozilla Add-ons API._
     <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
     <img alt="My year of contributions rendered in 3D" src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" />
   </picture>
-  <sub>🧊 Rendered from my contribution calendar — GitHub Actions · yoshi389111/github-profile-3d-contrib</sub>
+  <sub>🧊 Rendered from my contribution calendar every day — GitHub Actions · yoshi389111/github-profile-3d-contrib</sub>
 </div>
 
 ---
@@ -214,26 +202,6 @@ _Add-ons are listed straight from the Mozilla Add-ons API._
 | **[`Telegram-Finance-Bot`](https://github.com/zougar99/Telegram-Finance-Bot)** | 🤖 Telegram Finance Bot with AI — Track income/expenses via chat… | Python | ⭐ 1 |
 <!-- PROJECTS:END -->
 
-
----
-
-## ✨ Highlights
-
-<!-- HIGHLIGHTS:START -->
-<div align="center">
-
-![Stars Earned](https://img.shields.io/badge/Stars%20Earned-42-FFD700?style=for-the-badge&logo=github&logoColor=white)
-![Public Repos](https://img.shields.io/badge/Public%20Repos-44-3B82F6?style=for-the-badge&logo=github&logoColor=white)
-![Followers](https://img.shields.io/badge/Followers-5-2CA5E0?style=for-the-badge&logo=github&logoColor=white)
-![Contributions](https://img.shields.io/badge/Contributions-1175-success?style=for-the-badge&logo=git&logoColor=white)
-![Forks](https://img.shields.io/badge/Forks-3-6366F1?style=for-the-badge&logo=git&logoColor=white)
-![Top Language](https://img.shields.io/badge/Top%20Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-
-<sub>🔄 Auto-refreshed from the GitHub API every 6 hours — no manual edits.</sub>
-
-</div>
-<!-- HIGHLIGHTS:END -->
-
 ---
 
 ## 📝 Latest from the blog
@@ -250,13 +218,12 @@ _Add-ons are listed straight from the Mozilla Add-ons API._
 
 ---
 
-## 🏆 GitHub Trophies
+## 🧠 How I work
 
-<div align="center">
-
-[![Trophies](https://github-profile-trophy.vercel.app/?username=zougar99&theme=tokyonight&no-frame=true&no-bg=true&column=7)](https://github.com/zougar99)
-
-</div>
+- **Fix it, automate it, write about it.** Every tool here started as a problem I hit myself.
+- **Local-first by default.** Extensions and desktop apps keep data on your machine — no account, no telemetry.
+- **Small and sharp.** One job per tool, no dashboards nobody asked for.
+- **Ship, then document.** If it isn't written down, it didn't happen.
 
 ---
 
@@ -279,8 +246,6 @@ _Add-ons are listed straight from the Mozilla Add-ons API._
 <div align="center">
 
 > 💡 *"Fix it, automate it, write about it."*
-
-![Profile Views](https://komarev.com/ghpvc/?username=zougar99&color=blueviolet&style=for-the-badge&label=PROFILE+VIEWS)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" width="100%"/>
 

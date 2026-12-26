@@ -24,6 +24,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 USER = os.environ.get("GH_USER", "zougar99")
@@ -214,6 +215,127 @@ def blog_block(posts: list[tuple[str, str, str]]) -> str:
     return "\n".join(lines)
 
 
+def relative_time(iso: str | None) -> str:
+    """Human friendly "3 days ago" for a GitHub timestamp."""
+    if not iso:
+        return "recently"
+    try:
+        stamp = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return "recently"
+    seconds = max(0, (datetime.now(timezone.utc) - stamp).total_seconds())
+    minutes = seconds / 60
+    if minutes < 60:
+        return "just now" if minutes < 2 else f"{int(minutes)} minutes ago"
+    hours = minutes / 60
+    if hours < 24:
+        return "an hour ago" if int(hours) == 1 else f"{int(hours)} hours ago"
+    days = hours / 24
+    if days < 2:
+        return "yesterday"
+    if days < 31:
+        return f"{int(days)} days ago"
+    months = days / 30.4
+    if months < 12:
+        return "last month" if int(months) == 1 else f"{int(months)} months ago"
+    years = months / 12
+    return "last year" if int(years) == 1 else f"{int(years)} years ago"
+
+
+def short_text(text: str | None, limit: int = 92) -> str:
+    if not text:
+        return "No description yet"
+    cleaned = " ".join(text.split())
+    if len(cleaned) > limit:
+        trimmed = cleaned[:limit].rsplit(" ", 1)[0].rstrip(" ,;:—-")
+        cleaned = trimmed + "…"
+    return clean_markdown(cleaned)
+
+
+def about_block(user: dict, repos: list[dict], contributions: int | None, posts: list[tuple[str, str, str]]) -> str:
+    """The live half of the About Me section: what I am building right now."""
+    # Skip the profile repo itself, archived repos and empty shells — the profile
+    # should advertise real projects, not housekeeping repos.
+    def is_project(repo: dict) -> bool:
+        name = repo.get("name", "").lower()
+        description = (repo.get("description") or "").lower()
+        if name == USER.lower() or repo.get("archived"):
+            return False
+        if name.endswith(("-releases", "-builds", "-artifacts")):
+            return False
+        return "no source code" not in description and "release artifacts" not in description
+
+    candidates = [repo for repo in repos if is_project(repo)]
+    described = [repo for repo in candidates if (repo.get("description") or "").strip()]
+    recent = sorted(
+        described or candidates,
+        key=lambda repo: repo.get("pushed_at") or repo.get("updated_at") or "",
+        reverse=True,
+    )[:3]
+    languages = Counter(repo.get("language") for repo in repos if repo.get("language"))
+    top_language = languages.most_common(1)[0] if languages else (None, 0)
+    stars = sum(repo.get("stargazers_count", 0) for repo in repos)
+    forks = sum(repo.get("forks_count", 0) for repo in repos)
+
+    building = []
+    for repo in recent:
+        building.append(
+            f"- **[{clean_markdown(repo['name'])}]({repo['html_url']})** — {short_text(repo.get('description'))}"
+        )
+        meta = " · ".join(
+            part
+            for part in [
+                repo.get("language") or None,
+                f"pushed {relative_time(repo.get('pushed_at'))}",
+            ]
+            if part
+        )
+        building.append(f"  <sub>{meta}</sub>")
+
+    numbers = []
+    if contributions is not None:
+        numbers.append(f"- 🟢 **{contributions:,}** contributions in the last year")
+    numbers.append(
+        f"- 📦 **{len(repos)}** public projects · ⭐ **{stars}** stars · 🍴 **{forks}** forks"
+    )
+    if recent:
+        numbers.append(
+            f"- 🚀 Last shipped: **[{clean_markdown(recent[0]['name'])}]({recent[0]['html_url']})** · "
+            f"{relative_time(recent[0].get('pushed_at'))}"
+        )
+    if top_language[0]:
+        numbers.append(f"- 💻 Mostly **{top_language[0]}** ({top_language[1]} repos)")
+    if posts:
+        title, link, date = posts[0]
+        suffix = f" · {date}" if date else ""
+        numbers.append(f"- 📝 Latest post: **[{clean_markdown(title)}]({link})**{suffix}")
+    else:
+        numbers.append("- 📝 Latest posts: **[werlist99.blogspot.com](https://werlist99.blogspot.com/)**")
+
+    return "\n".join(
+        [
+            "<table>",
+            "<tr>",
+            '<td width="56%" valign="top">',
+            "",
+            "**🔭 Currently building**",
+            "",
+            *building,
+            "",
+            "</td>",
+            '<td width="44%" valign="top">',
+            "",
+            "**📊 By the numbers**",
+            "",
+            *numbers,
+            "",
+            "</td>",
+            "</tr>",
+            "</table>",
+        ]
+    )
+
+
 def replace_block(readme: str, name: str, body: str) -> tuple[str, bool]:
     pattern = re.compile(
         rf"(<!-- {name}:START -->)(.*?)(<!-- {name}:END -->)",
@@ -237,22 +359,30 @@ def main() -> int:
     changed = False
 
     try:
+        posts = fetch_blog_posts()
+        log(f"{len(posts)} blog posts found")
+    except Exception as error:  # noqa: BLE001 - the feed is optional
+        log(f"blog feed unavailable, keeping existing posts: {error}")
+        posts = []
+
+    try:
         user = api(f"/users/{USER}")
         repos = fetch_repos()
         contributions = fetch_contributions()
         log(f"{len(repos)} repos · {user.get('followers')} followers · {contributions} contributions")
+    except (urllib.error.URLError, urllib.error.HTTPError, ValueError, KeyError) as error:
+        log(f"GitHub data unavailable, keeping existing blocks: {error}")
+        user, repos, contributions = None, [], None
+
+    if user is not None:
+        readme, updated = replace_block(readme, "ABOUT", about_block(user, repos, contributions, posts))
+        changed = changed or updated
         readme, updated = replace_block(readme, "HIGHLIGHTS", highlights_block(user, repos, contributions))
         changed = changed or updated
-    except (urllib.error.URLError, urllib.error.HTTPError, ValueError, KeyError) as error:
-        log(f"GitHub data unavailable, keeping existing highlights: {error}")
 
-    try:
-        posts = fetch_blog_posts()
-        log(f"{len(posts)} blog posts found")
+    if posts:
         readme, updated = replace_block(readme, "BLOG", blog_block(posts))
         changed = changed or updated
-    except Exception as error:  # noqa: BLE001 - feed is optional
-        log(f"blog feed unavailable, keeping existing posts: {error}")
 
     if changed:
         with open(README, "w", encoding="utf-8") as handle:

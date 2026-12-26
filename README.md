@@ -20,9 +20,23 @@
 
 ## 👨‍💻 About Me
 
+<div align="center">
+
+![Firefox Extensions](https://img.shields.io/badge/Firefox%20Extensions-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)
+![Python Desktop Apps](https://img.shields.io/badge/Python%20Desktop%20Apps-3776AB?style=flat-square&logo=python&logoColor=white)
+![Tech Blogger](https://img.shields.io/badge/Tech%20Blogger-FF5722?style=flat-square&logo=blogger&logoColor=white)
+![Open Source](https://img.shields.io/badge/Open%20Source-3B82F6?style=flat-square&logo=github&logoColor=white)
+![Morocco](https://img.shields.io/badge/Morocco-UTC%2B1-2CA5E0?style=flat-square&logo=googlemaps&logoColor=white)
+
+</div>
+
+I build **Firefox extensions** that give people back control of their browser, **Python desktop tools** that
+replace boring manual work, and I write up the **Windows fixes** I run into along the way. If a task needs
+doing more than twice, it gets automated.
+
 ```yaml
 name: WerList99
-location: Morocco
+location: Morocco — UTC+1
 roles:
   - Firefox Extension Developer
   - Python Desktop App Developer
@@ -47,6 +61,36 @@ learning:
   - SEO & content marketing
 fun_fact: "I automate everything I do more than twice"
 ```
+
+<!-- ABOUT:START -->
+<table>
+<tr>
+<td width="56%" valign="top">
+
+**🔭 Currently building**
+
+- **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** — Smart Savings - native Android finance app (Kotlin/Compose) with Google Drive sync, OCR…
+  <sub>Kotlin · pushed 2 days ago</sub>
+- **[aegis-one-antivirus](https://github.com/zougar99/aegis-one-antivirus)** — Aegis One Antivirus - Windows security prototype: PySide6 UI, local scan/quarantine…
+  <sub>Python · pushed 21 days ago</sub>
+- **[YouTube-Shorts-Flow](https://github.com/zougar99/YouTube-Shorts-Flow)** — Automated YouTube Shorts pipeline — chain analysis, clipping, and OAuth publishing with…
+  <sub>JavaScript · pushed 22 days ago</sub>
+
+</td>
+<td width="44%" valign="top">
+
+**📊 By the numbers**
+
+- 🟢 **1,174** contributions in the last year
+- 📦 **41** public projects · ⭐ **42** stars · 🍴 **3** forks
+- 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 2 days ago
+- 💻 Mostly **Python** (22 repos)
+- 📝 Latest posts: **[werlist99.blogspot.com](https://werlist99.blogspot.com/)**
+
+</td>
+</tr>
+</table>
+<!-- ABOUT:END -->
 
 ---
 

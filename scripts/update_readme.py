@@ -33,6 +33,9 @@ README = os.environ.get("README_PATH", "README.md")
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
 API = "https://api.github.com"
+AMO_API = "https://addons.mozilla.org/api/v5/addons/search/"
+AMO_AUTHOR_ID = os.environ.get("AMO_AUTHOR_ID", "19705561")
+AMO_USERNAME = os.environ.get("AMO_USERNAME", "werlist99")
 UA = "werlist99-readme-bot/1.0"
 
 LANG_LOGOS = {
@@ -336,6 +339,113 @@ def about_block(user: dict, repos: list[dict], contributions: int | None, posts:
     )
 
 
+def number_short(value: int | float | None) -> str:
+    if value is None:
+        return "—"
+    value = int(value)
+    if value >= 1_000_000:
+        return f"{value / 1_000_000:.1f}M".replace(".0", "")
+    if value >= 1_000:
+        return f"{value / 1_000:.1f}k".replace(".0", "")
+    return str(value)
+
+
+def localized(value) -> str:
+    """AMO returns either a plain string or a {"en-US": "..."} map."""
+    if isinstance(value, dict):
+        return str(value.get("en-US") or next(iter(value.values()), "") or "")
+    return str(value or "")
+
+
+def fetch_amo_addons() -> list[dict]:
+    """Public add-ons published by the account, newest first."""
+    attempts = [AMO_USERNAME, AMO_AUTHOR_ID] if AMO_USERNAME else [AMO_AUTHOR_ID]
+    for author in attempts:
+        query = urllib.parse.urlencode(
+            {"author": author, "page_size": 12, "app": "firefox", "sort": "-users"}
+        )
+        try:
+            payload = json.loads(request(f"{AMO_API}?{query}", headers={"Accept": "application/json"}))
+        except Exception as error:  # noqa: BLE001 - AMO is optional
+            log(f"AMO lookup for {author!r} failed: {error}")
+            continue
+        results = payload.get("results") or []
+        if results:
+            # Safety net: only keep add-ons whose author really is this account,
+            # in case the API ever ignores the author filter.
+            def is_mine(addon: dict) -> bool:
+                for owner in addon.get("authors") or []:
+                    url = str(owner.get("url") or "")
+                    name = str(owner.get("name") or "").lower()
+                    if AMO_AUTHOR_ID in url or (AMO_USERNAME and name == AMO_USERNAME.lower()):
+                        return True
+                return False
+
+            mine = [addon for addon in results if is_mine(addon)]
+            if mine:
+                log(f"AMO: {len(mine)} add-ons for {author!r}")
+                return mine
+            log(f"AMO: results for {author!r} belong to other authors, skipping")
+        else:
+            log(f"AMO: no add-ons for {author!r}")
+    return []
+
+
+def amo_block(addons: list[dict]) -> str:
+    rows = [
+        "| Add-on | Users | Rating | Updated |",
+        "|:---|--:|:--:|--:|",
+    ]
+    for addon in addons:
+        name = localized(addon.get("name")) or addon.get("slug", "add-on")
+        summary = short_text(localized(addon.get("summary")), 64)
+        slug = addon.get("slug") or ""
+        url = f"https://addons.mozilla.org/firefox/addon/{slug}/" if slug else "https://addons.mozilla.org/"
+        ratings = addon.get("ratings") or {}
+        average = ratings.get("average")
+        count = ratings.get("count")
+        rating = f"★ {average:.1f}" if isinstance(average, (int, float)) and average else "—"
+        if count:
+            rating += f" ({count})"
+        rows.append(
+            f"| **[{clean_markdown(name)}]({url})**<br><sub>{summary}</sub> "
+            f"| {number_short(addon.get('average_daily_users'))} "
+            f"| {rating} "
+            f"| {relative_time(addon.get('last_updated'))} |"
+        )
+    return "\n".join(rows)
+
+
+def projects_block(repos: list[dict], limit: int = 8) -> str:
+    """Top public projects by stars, kept fresh from the GitHub API."""
+    candidates = [
+        repo
+        for repo in repos
+        if repo.get("name", "").lower() != USER.lower()
+        and not repo.get("archived")
+        and (repo.get("description") or "").strip()
+    ]
+    ranked = sorted(
+        candidates,
+        key=lambda repo: (repo.get("stargazers_count", 0), repo.get("pushed_at") or ""),
+        reverse=True,
+    )[:limit]
+
+    rows = [
+        "| Project | What it does | Stack | Stars |",
+        "|:---|:---|:---|--:|",
+    ]
+    for repo in ranked:
+        language = repo.get("language") or "—"
+        rows.append(
+            f"| **[`{clean_markdown(repo['name'])}`]({repo['html_url']})** "
+            f"| {short_text(repo.get('description'), 70)} "
+            f"| {language} "
+            f"| ⭐ {repo.get('stargazers_count', 0)} |"
+        )
+    return "\n".join(rows)
+
+
 def replace_block(readme: str, name: str, body: str) -> tuple[str, bool]:
     pattern = re.compile(
         rf"(<!-- {name}:START -->)(.*?)(<!-- {name}:END -->)",
@@ -379,6 +489,16 @@ def main() -> int:
         changed = changed or updated
         readme, updated = replace_block(readme, "HIGHLIGHTS", highlights_block(user, repos, contributions))
         changed = changed or updated
+        readme, updated = replace_block(readme, "PROJECTS", projects_block(repos))
+        changed = changed or updated
+
+    try:
+        addons = fetch_amo_addons()
+        if addons:
+            readme, updated = replace_block(readme, "AMO", amo_block(addons))
+            changed = changed or updated
+    except Exception as error:  # noqa: BLE001 - AMO is optional
+        log(f"AMO data unavailable, keeping existing add-ons: {error}")
 
     if posts:
         readme, updated = replace_block(readme, "BLOG", blog_block(posts))

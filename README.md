@@ -79,7 +79,7 @@ fun_fact: "I automate everything I do more than twice"
 
 **📊 By the numbers**
 
-- 🟢 **1,174** contributions in the last year
+- 🟢 **1,175** contributions in the last year
 - 📦 **41** public projects · ⭐ **42** stars · 🍴 **3** forks
 - 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 2 days ago
 - 💻 Mostly **Python** (22 repos)
@@ -144,6 +144,16 @@ fun_fact: "I automate everything I do more than twice"
 
 ---
 
+## 🦊 Firefox Add-ons
+
+<!-- AMO:START -->
+_Add-ons are listed straight from the Mozilla Add-ons API._
+
+**[See every published add-on on addons.mozilla.org →](https://addons.mozilla.org/en-US/firefox/user/19705561/)**
+<!-- AMO:END -->
+
+---
+
 ## 📊 GitHub Stats
 
 <div align="center">
@@ -176,6 +186,35 @@ fun_fact: "I automate everything I do more than twice"
   <sub>🐍 Generated daily from my contribution graph — GitHub Actions · Platane/snk</sub>
 </div>
 
+## 🧊 3D Contribution Graph
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
+    <img alt="My year of contributions rendered in 3D" src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" />
+  </picture>
+  <sub>🧊 Rendered from my contribution calendar — GitHub Actions · yoshi389111/github-profile-3d-contrib</sub>
+</div>
+
+---
+
+## 📦 Open-source projects
+
+<!-- PROJECTS:START -->
+| Project | What it does | Stack | Stars |
+|:---|:---|:---|--:|
+| **[`Email-IMAP-Checker`](https://github.com/zougar99/Email-IMAP-Checker)** | Professional, high-performance email validation tool with IMAP… | Python | ⭐ 5 |
+| **[`MACalypse`](https://github.com/zougar99/MACalypse)** | MACalypse - Network Identity Toolkit with 42 tools for Windows | Python | ⭐ 4 |
+| **[`traffic-bot`](https://github.com/zougar99/traffic-bot)** | 🚦 Desktop traffic lab — Selenium Chrome sessions, proxy rotation… | JavaScript | ⭐ 2 |
+| **[`d-tools-kit`](https://github.com/zougar99/d-tools-kit)** | All-in-one toolkit: CC Checker, BIN Lookup, VCC Detector & Server… | PHP | ⭐ 2 |
+| **[`aegis-one-antivirus`](https://github.com/zougar99/aegis-one-antivirus)** | Aegis One Antivirus - Windows security prototype: PySide6 UI, local… | Python | ⭐ 1 |
+| **[`YouTube-Shorts-Flow`](https://github.com/zougar99/YouTube-Shorts-Flow)** | Automated YouTube Shorts pipeline — chain analysis, clipping, and… | JavaScript | ⭐ 1 |
+| **[`canaryguard`](https://github.com/zougar99/canaryguard)** | OpenCanary honeypot ops: live dashboard, Telegram alerts, secret… | Python | ⭐ 1 |
+| **[`Telegram-Finance-Bot`](https://github.com/zougar99/Telegram-Finance-Bot)** | 🤖 Telegram Finance Bot with AI — Track income/expenses via chat… | Python | ⭐ 1 |
+<!-- PROJECTS:END -->
+
+
 ---
 
 ## ✨ Highlights
@@ -186,7 +225,7 @@ fun_fact: "I automate everything I do more than twice"
 ![Stars Earned](https://img.shields.io/badge/Stars%20Earned-42-FFD700?style=for-the-badge&logo=github&logoColor=white)
 ![Public Repos](https://img.shields.io/badge/Public%20Repos-44-3B82F6?style=for-the-badge&logo=github&logoColor=white)
 ![Followers](https://img.shields.io/badge/Followers-5-2CA5E0?style=for-the-badge&logo=github&logoColor=white)
-![Contributions](https://img.shields.io/badge/Contributions-1174-success?style=for-the-badge&logo=git&logoColor=white)
+![Contributions](https://img.shields.io/badge/Contributions-1175-success?style=for-the-badge&logo=git&logoColor=white)
 ![Forks](https://img.shields.io/badge/Forks-3-6366F1?style=for-the-badge&logo=git&logoColor=white)
 ![Top Language](https://img.shields.io/badge/Top%20Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 

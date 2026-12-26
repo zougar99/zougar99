@@ -38,6 +38,7 @@ API = "https://api.github.com"
 AMO_API = "https://addons.mozilla.org/api/v5/addons/search/"
 AMO_AUTHOR_ID = os.environ.get("AMO_AUTHOR_ID", "19705561")
 AMO_USERNAME = os.environ.get("AMO_USERNAME", "werlist99")
+PROFILE_HTML = f"https://github.com/{USER}?tab=achievements"
 UA = "werlist99-readme-bot/1.0"
 
 LANG_LOGOS = {
@@ -410,6 +411,77 @@ def projects_block(repos: list[dict], limit: int = 8) -> str:
     return "\n".join(rows)
 
 
+ACHIEVEMENT_EMOJI = {
+    "pull-shark": "🦈",
+    "quickdraw": "⚡",
+    "yolo": "🎯",
+    "pair-extraordinaire": "🤝",
+    "galaxy-brain": "🧠",
+    "starstruck": "⭐",
+    "public-sponsor": "💖",
+    "arctic-code-vault-contributor": "❄️",
+    "mars-2020-contributor": "🚀",
+}
+
+TIER_LABEL = {
+    "bronze": ("🥉", "Bronze"),
+    "silver": ("🥈", "Silver"),
+    "gold": ("🥇", "Gold"),
+    "default": ("🥉", "Bronze"),
+}
+
+
+def fetch_achievements() -> list[dict]:
+    """GitHub has no achievements API, so read the badges off the profile page.
+
+    Each badge is an <a href="?achievement=slug"> that wraps an image whose file
+    name carries the tier, plus an optional "xN" label for repeat unlocks.
+    """
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; werlist99-readme-bot/1.0)"}
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    html_text = request(PROFILE_HTML, headers=headers).decode("utf-8", "ignore")
+
+    pattern = re.compile(
+        r'href="/[^"]*\?achievement=([a-z0-9-]+)&amp;tab=achievements"[^>]*>(.*?)</a>',
+        re.S,
+    )
+    seen: dict[str, dict] = {}
+    for match in pattern.finditer(html_text):
+        slug, chunk = match.group(1), match.group(2)
+        if slug in seen:
+            continue
+        name_match = re.search(r'alt="Achievement: ([^"]+)"', chunk)
+        tier_match = re.search(r"/assets/[a-z0-9-]+?-(bronze|silver|gold|default)-[0-9a-f]+\.png", chunk)
+        count_match = re.search(r">x(\d+)<", chunk)
+        seen[slug] = {
+            "slug": slug,
+            "name": html.unescape(name_match.group(1)) if name_match else slug.replace("-", " ").title(),
+            "tier": tier_match.group(1) if tier_match else "default",
+            "count": int(count_match.group(1)) if count_match else 1,
+        }
+    return list(seen.values())
+
+
+def achievements_block(achievements: list[dict]) -> str:
+    rows = [
+        "| | Achievement | Tier | Times |",
+        "|:--:|:---|:---|:--:|",
+    ]
+    for item in achievements:
+        medal, tier = TIER_LABEL.get(item["tier"], ("🎖️", item["tier"].title()))
+        emoji = ACHIEVEMENT_EMOJI.get(item["slug"], "🏅")
+        url = f"https://github.com/{USER}?achievement={item['slug']}&tab=achievements"
+        rows.append(
+            f"| {emoji} | **[{item['name']}]({url})** | {medal} {tier} | ×{item['count']} |"
+        )
+    rows.append("")
+    rows.append(
+        f"<sub>🎖️ Read from [github.com/{USER}?tab=achievements]({PROFILE_HTML}) and refreshed automatically.</sub>"
+    )
+    return "\n".join(rows)
+
+
 def replace_block(readme: str, name: str, body: str) -> tuple[str, bool]:
     pattern = re.compile(
         rf"(<!-- {name}:START -->)(.*?)(<!-- {name}:END -->)",
@@ -453,6 +525,15 @@ def main() -> int:
         changed = changed or updated
         readme, updated = replace_block(readme, "PROJECTS", projects_block(repos))
         changed = changed or updated
+
+    try:
+        achievements = fetch_achievements()
+        if achievements:
+            log(f"achievements: {', '.join(a['slug'] for a in achievements)}")
+            readme, updated = replace_block(readme, "ACHIEVEMENTS", achievements_block(achievements))
+            changed = changed or updated
+    except Exception as error:  # noqa: BLE001 - scraping is best effort
+        log(f"achievements unavailable, keeping existing block: {error}")
 
     try:
         addons = fetch_amo_addons()

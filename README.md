@@ -72,11 +72,11 @@ fun_fact: "I automate everything I do more than twice"
 
 **📊 By the numbers**
 
-- 🟢 **1,178** contributions in the last year
+- 🟢 **1,180** contributions in the last year
 - 📦 **41** public projects · ⭐ **42** stars · 🍴 **3** forks
 - 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 2 days ago
 - 💻 Mostly **Python** (23 repos)
-- 📝 Latest posts: **[werlist99.blogspot.com](https://werlist99.blogspot.com/)**
+- 📝 Latest post: **[🧹 Clean Install Windows 11 26H2: Step-by-Step (No Data Loss)](https://werlist99.blogspot.com/2026/11/clean-install-windows-11-26h2-step-by.html)** · 07 Dec 2026
 
 </td>
 </tr>

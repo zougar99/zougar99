@@ -16,6 +16,7 @@ existing block is left untouched.
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -313,8 +314,10 @@ def number_short(value: int | float | None) -> str:
 def localized(value) -> str:
     """AMO returns either a plain string or a {"en-US": "..."} map."""
     if isinstance(value, dict):
-        return str(value.get("en-US") or next(iter(value.values()), "") or "")
-    return str(value or "")
+        raw = value.get("en-US") or next(iter(value.values()), "") or ""
+    else:
+        raw = value or ""
+    return html.unescape(str(raw))
 
 
 def fetch_amo_addons() -> list[dict]:
@@ -362,7 +365,13 @@ def amo_block(addons: list[dict]) -> str:
         name = localized(addon.get("name")) or addon.get("slug", "add-on")
         summary = short_text(localized(addon.get("summary")), 64)
         slug = addon.get("slug") or ""
-        url = f"https://addons.mozilla.org/firefox/addon/{slug}/" if slug else "https://addons.mozilla.org/"
+        url = (
+            "https://addons.mozilla.org/firefox/addon/"
+            + urllib.parse.quote(slug, safe="-_.~")
+            + "/"
+            if slug
+            else "https://addons.mozilla.org/"
+        )
         rows.append(
             f"| **[{clean_markdown(name)}]({url})**<br><sub>{summary}</sub> "
             f"| {number_short(addon.get('average_daily_users'))} "

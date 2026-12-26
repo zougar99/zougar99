@@ -361,9 +361,7 @@ def fetch_amo_addons() -> list[dict]:
     """Public add-ons published by the account, newest first."""
     attempts = [AMO_USERNAME, AMO_AUTHOR_ID] if AMO_USERNAME else [AMO_AUTHOR_ID]
     for author in attempts:
-        query = urllib.parse.urlencode(
-            {"author": author, "page_size": 12, "app": "firefox", "sort": "-users"}
-        )
+        query = urllib.parse.urlencode({"author": author, "page_size": 20, "app": "firefox"})
         try:
             payload = json.loads(request(f"{AMO_API}?{query}", headers={"Accept": "application/json"}))
         except Exception as error:  # noqa: BLE001 - AMO is optional
@@ -381,7 +379,11 @@ def fetch_amo_addons() -> list[dict]:
                         return True
                 return False
 
-            mine = [addon for addon in results if is_mine(addon)]
+            mine = sorted(
+                (addon for addon in results if is_mine(addon)),
+                key=lambda addon: addon.get("average_daily_users") or 0,
+                reverse=True,
+            )
             if mine:
                 log(f"AMO: {len(mine)} add-ons for {author!r}")
                 return mine

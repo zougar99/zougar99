@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Refresh the dynamic blocks of the profile README.
+
+Everything between the `<!-- HIGHLIGHTS:START -->` / `<!-- BLOG:START -->` markers is
+regenerated from live data:
+
+* GitHub REST API  -> public repos, stars, forks, followers, top language
+* GitHub GraphQL   -> total contributions for the last year
+* Blogger RSS      -> the five newest blog posts
+
+The script is intentionally dependency-free (stdlib only) so it can run from a plain
+GitHub Actions runner, and it never fails the build: if a source is unreachable the
+existing block is left untouched.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from collections import Counter
+from email.utils import parsedate_to_datetime
+
+USER = os.environ.get("GH_USER", "zougar99")
+BLOG_FEED = os.environ.get("BLOG_FEED", "https://werlist99.blogspot.com/feeds/posts/default?alt=rss")
+README = os.environ.get("README_PATH", "README.md")
+TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+
+API = "https://api.github.com"
+UA = "werlist99-readme-bot/1.0"
+
+LANG_LOGOS = {
+    "Python": "python",
+    "JavaScript": "javascript",
+    "TypeScript": "typescript",
+    "HTML": "html5",
+    "CSS": "css3",
+    "Shell": "gnubash",
+    "PHP": "php",
+    "Rust": "rust",
+    "C#": "dotnet",
+    "C++": "cplusplus",
+    "Java": "openjdk",
+    "Go": "go",
+    "Vue": "vuedotjs",
+}
+
+LANG_COLORS = {
+    "Python": "3776AB",
+    "JavaScript": "F7DF1E",
+    "TypeScript": "3178C6",
+    "HTML": "E34F26",
+    "CSS": "1572B6",
+    "Shell": "89E051",
+    "PHP": "777BB4",
+    "Rust": "DEA584",
+    "C#": "178600",
+    "C++": "F34B7D",
+    "Java": "B07219",
+    "Go": "00ADD8",
+    "Batchfile": "C1F12E",
+    "PowerShell": "012456",
+    "Lua": "000080",
+    "Vue": "41B883",
+}
+
+
+def log(message: str) -> None:
+    print(f"[readme] {message}", flush=True)
+
+
+def request(url: str, *, headers: dict[str, str] | None = None) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=30) as response:
+        return response.read()
+
+
+def api(path: str, *, payload: dict | None = None) -> dict:
+    headers = {"Accept": "application/vnd.github+json"}
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    if payload is None:
+        return json.loads(request(f"{API}{path}", headers=headers))
+    req = urllib.request.Request(
+        f"{API}{path}",
+        data=json.dumps(payload).encode(),
+        headers={**headers, "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=30) as response:
+        return json.loads(response.read())
+
+
+def fetch_repos() -> list[dict]:
+    repos: list[dict] = []
+    page = 1
+    while page <= 5:
+        chunk = api(f"/users/{USER}/repos?per_page=100&page={page}&sort=updated")
+        if not chunk:
+            break
+        repos.extend(repo for repo in chunk if not repo.get("fork"))
+        if len(chunk) < 100:
+            break
+        page += 1
+    return repos
+
+
+def fetch_contributions() -> int | None:
+    if not TOKEN:
+        return None
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar { totalContributions }
+        }
+      }
+    }
+    """
+    try:
+        data = api("/graphql", payload={"query": query, "variables": {"login": USER}})
+        return int(
+            data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        )
+    except Exception as error:  # noqa: BLE001 - data is optional
+        log(f"contributions unavailable: {error}")
+        return None
+
+
+def badge(label: str, message: str, color: str, logo: str | None = None) -> str:
+    label_q = urllib.parse.quote(label, safe="")
+    message_q = urllib.parse.quote(message, safe="")
+    url = f"https://img.shields.io/badge/{label_q}-{message_q}-{color}?style=for-the-badge"
+    if logo:
+        url += f"&logo={logo}&logoColor=white"
+    return f"![{label}]({url})"
+
+
+def highlights_block(user: dict, repos: list[dict], contributions: int | None) -> str:
+    stars = sum(repo.get("stargazers_count", 0) for repo in repos)
+    forks = sum(repo.get("forks_count", 0) for repo in repos)
+    languages = Counter(repo.get("language") for repo in repos if repo.get("language"))
+    top_language = languages.most_common(1)[0] if languages else (None, 0)
+
+    badges = [
+        badge("Stars Earned", str(stars), "FFD700", "github"),
+        badge("Public Repos", str(user.get("public_repos", len(repos))), "3B82F6", "github"),
+        badge("Followers", str(user.get("followers", 0)), "2CA5E0", "github"),
+        badge("Forks", str(forks), "6366F1", "git"),
+    ]
+    if contributions is not None:
+        badges.insert(3, badge("Contributions", str(contributions), "success", "git"))
+    if top_language[0]:
+        color = LANG_COLORS.get(top_language[0], "3776AB")
+        logo = LANG_LOGOS.get(top_language[0])
+        badges.append(badge("Top Language", top_language[0], color, logo))
+
+    return "\n".join(
+        [
+            '<div align="center">',
+            "",
+            "\n".join(badges),
+            "",
+            "<sub>🔄 Auto-refreshed from the GitHub API every 6 hours — no manual edits.</sub>",
+            "",
+            "</div>",
+        ]
+    )
+
+
+def clean_markdown(text: str) -> str:
+    return text.replace("[", "(").replace("]", ")").replace("|", "\\|").strip()
+
+
+def fetch_blog_posts(limit: int = 5) -> list[tuple[str, str, str]]:
+    raw = request(BLOG_FEED)
+    root = ET.fromstring(raw)
+    posts: list[tuple[str, str, str]] = []
+    for item in root.findall(".//item"):
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        published = (item.findtext("pubDate") or "").strip()
+        if not title or not link:
+            continue
+        try:
+            date = parsedate_to_datetime(published).strftime("%d %b %Y")
+        except (TypeError, ValueError):
+            date = ""
+        posts.append((title, link, date))
+        if len(posts) >= limit:
+            break
+    return posts
+
+
+def blog_block(posts: list[tuple[str, str, str]]) -> str:
+    if not posts:
+        return (
+            "- 📚 **[All posts on werlist99.blogspot.com](https://werlist99.blogspot.com/)** "
+            "— refreshed automatically from the blog RSS feed."
+        )
+    lines = []
+    for title, link, date in posts:
+        suffix = f" · `{date}`" if date else ""
+        lines.append(f"- **[{clean_markdown(title)}]({link})**{suffix}")
+    lines.append("")
+    lines.append(
+        "<sub>🔄 Newest posts from the blog RSS feed — refreshed automatically.</sub>"
+    )
+    return "\n".join(lines)
+
+
+def replace_block(readme: str, name: str, body: str) -> tuple[str, bool]:
+    pattern = re.compile(
+        rf"(<!-- {name}:START -->)(.*?)(<!-- {name}:END -->)",
+        re.DOTALL,
+    )
+    if not pattern.search(readme):
+        log(f"markers for {name} not found — skipping")
+        return readme, False
+    updated = pattern.sub(lambda match: f"{match.group(1)}\n{body}\n{match.group(3)}", readme)
+    return updated, updated != readme
+
+
+def main() -> int:
+    try:
+        with open(README, encoding="utf-8") as handle:
+            readme = handle.read()
+    except OSError as error:
+        log(f"cannot read {README}: {error}")
+        return 1
+
+    changed = False
+
+    try:
+        user = api(f"/users/{USER}")
+        repos = fetch_repos()
+        contributions = fetch_contributions()
+        log(f"{len(repos)} repos · {user.get('followers')} followers · {contributions} contributions")
+        readme, updated = replace_block(readme, "HIGHLIGHTS", highlights_block(user, repos, contributions))
+        changed = changed or updated
+    except (urllib.error.URLError, urllib.error.HTTPError, ValueError, KeyError) as error:
+        log(f"GitHub data unavailable, keeping existing highlights: {error}")
+
+    try:
+        posts = fetch_blog_posts()
+        log(f"{len(posts)} blog posts found")
+        readme, updated = replace_block(readme, "BLOG", blog_block(posts))
+        changed = changed or updated
+    except Exception as error:  # noqa: BLE001 - feed is optional
+        log(f"blog feed unavailable, keeping existing posts: {error}")
+
+    if changed:
+        with open(README, "w", encoding="utf-8") as handle:
+            handle.write(readme)
+        log("README updated")
+    else:
+        log("README already up to date")
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

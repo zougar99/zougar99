@@ -3,10 +3,17 @@
 </div>
 
 <div align="center">
+  <a href="https://github.com/zougar99">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=3B82F6&center=true&vCenter=true&width=620&lines=Firefox+Extension+Developer;Python+Desktop+App+Developer;Tech+Blogger+%26+Content+Creator;I+automate+everything+I+do+more+than+twice" alt="Typing SVG — Firefox extensions, Python desktop apps, tech blogging" />
+  </a>
+</div>
+
+<div align="center">
   <a href="https://github.com/zougar99"><img src="https://img.shields.io/badge/GitHub-@zougar99-181717?style=flat-square&logo=github&logoColor=white"/></a>
   <a href="https://werlist99.blogspot.com/"><img src="https://img.shields.io/badge/Blog-werlist99-FF5722?style=flat-square&logo=blogger&logoColor=white"/></a>
   <a href="https://addons.mozilla.org/en-US/firefox/user/19705561/"><img src="https://img.shields.io/badge/Firefox%20Add--ons-AMO-FF7139?style=flat-square&logo=firefox&logoColor=white"/></a>
   <a href="https://t.me/werlist99"><img src="https://img.shields.io/badge/Telegram-@werlist99-2CA5E0?style=flat-square&logo=telegram&logoColor=white"/></a>
+  <a href="https://github.com/zougar99?tab=followers"><img src="https://img.shields.io/github/followers/zougar99?style=flat-square&logo=github&label=Followers&color=3B82F6"/></a>
 </div>
 
 ---
@@ -15,6 +22,7 @@
 
 ```yaml
 name: WerList99
+location: Morocco
 roles:
   - Firefox Extension Developer
   - Python Desktop App Developer
@@ -89,8 +97,8 @@ fun_fact: "I automate everything I do more than twice"
 |---|---------|-------------|------|-------|
 | 🚀 | [**OmniSend Pro**](https://github.com/zougar99/omnisend-pro) | Multi-channel bulk messaging (Email, WhatsApp, SMS, Telegram) | ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat&logo=python&logoColor=white) | ![Stars](https://img.shields.io/github/stars/zougar99/omnisend-pro?style=flat&color=yellow) |
 | 🦊 | **Firefox Extensions** | WebExtensions published on Mozilla AMO | ![JS](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black) | [View on AMO](https://addons.mozilla.org/en-US/firefox/user/19705561/) |
-| ✍️ | [**Tech Blog**](https://werlist99.blogspot.com/) | Windows optimization & troubleshooting guides | ![Blogger](https://img.shields.io/badge/-Blogger-FF5722?style=flat&logo=blogger&logoColor=white) | — |
-| 📦 | [**Extensions Hub**](https://extefw99.blogspot.com/) | Firefox add-ons catalog & documentation | ![Web](https://img.shields.io/badge/-Web-4285F4?style=flat&logo=google-chrome&logoColor=white) | — |
+| ✍️ | [**Tech Blog**](https://werlist99.blogspot.com/) | Windows optimization & troubleshooting guides | ![Blogger](https://img.shields.io/badge/-Blogger-FF5722?style=flat&logo=blogger&logoColor=white) | [Read](https://werlist99.blogspot.com/) |
+| 📦 | [**Extensions Hub**](https://extefw99.blogspot.com/) | Firefox add-ons catalog & documentation | ![Web](https://img.shields.io/badge/-Web-4285F4?style=flat&logo=google-chrome&logoColor=white) | [Browse](https://extefw99.blogspot.com/) |
 
 ---
 
@@ -99,38 +107,65 @@ fun_fact: "I automate everything I do more than twice"
 <div align="center">
 
 <a href="https://github.com/zougar99">
-  <img src="https://github-readme-stats.vercel.app/api?username=zougar99&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6&icon_color=3B82F6" width="48%" alt="GitHub Stats"/>
+  <img src="https://github-readme-stats.vercel.app/api?username=zougar99&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6&icon_color=3B82F6&count_private=true" width="48%" alt="GitHub Stats"/>
 </a>
 <a href="https://github.com/zougar99">
   <img src="https://streak-stats.demolab.com?user=zougar99&theme=tokyonight&hide_border=true&background=0D1117&ring=3B82F6&fire=FF6B6B&currStreakLabel=3B82F6" width="48%" alt="GitHub Streak"/>
 </a>
 
 <a href="https://github.com/zougar99">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zougar99&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6" width="40%" alt="Top Languages"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zougar99&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=3B82F6&langs_count=8" width="44%" alt="Top Languages"/>
 </a>
 
 </div>
 
----
-
 ## 📈 Activity Graph
 
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=zougar99&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=3B82F6&line=3B82F6&point=FF6B6B)](https://github.com/zougar99)
+[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=zougar99&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=3B82F6&line=3B82F6&point=FF6B6B&custom_title=Contribution%20activity%20%E2%80%94%20last%2030%20days)](https://github.com/zougar99)
+
+## 🐍 Contribution Snake
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zougar99/zougar99/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zougar99/zougar99/output/github-snake.svg" />
+    <img alt="Animated snake eating my contribution graph" src="https://raw.githubusercontent.com/zougar99/zougar99/output/github-snake.svg" width="100%" />
+  </picture>
+  <sub>🐍 Generated daily from my contribution graph — GitHub Actions · Platane/snk</sub>
+</div>
 
 ---
 
 ## ✨ Highlights
 
+<!-- HIGHLIGHTS:START -->
 <div align="center">
 
-![Stars](https://img.shields.io/badge/Stars%20Earned-43-FFD700?style=for-the-badge&logo=github&logoColor=white)
-![Repos](https://img.shields.io/badge/Public%20Repos-29-3B82F6?style=for-the-badge&logo=github&logoColor=white)
-![Followers](https://img.shields.io/badge/Followers-0-lightgrey?style=for-the-badge&logo=github&logoColor=white)
-![Commits](https://img.shields.io/badge/Contributions-100%2B-success?style=for-the-badge&logo=github&logoColor=white)
+![Stars Earned](https://img.shields.io/badge/Stars%20Earned-42-FFD700?style=for-the-badge&logo=github&logoColor=white)
+![Public Repos](https://img.shields.io/badge/Public%20Repos-44-3B82F6?style=for-the-badge&logo=github&logoColor=white)
+![Followers](https://img.shields.io/badge/Followers-5-2CA5E0?style=for-the-badge&logo=github&logoColor=white)
+![Contributions](https://img.shields.io/badge/Contributions-1174-success?style=for-the-badge&logo=git&logoColor=white)
+![Forks](https://img.shields.io/badge/Forks-3-6366F1?style=for-the-badge&logo=git&logoColor=white)
+![Top Language](https://img.shields.io/badge/Top%20Language-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+
+<sub>🔄 Auto-refreshed from the GitHub API every 6 hours — no manual edits.</sub>
 
 </div>
+<!-- HIGHLIGHTS:END -->
 
 ---
+
+## 📝 Latest from the blog
+
+<!-- BLOG:START -->
+- 📚 **[All posts on werlist99.blogspot.com](https://werlist99.blogspot.com/)** — refreshed automatically from the blog RSS feed.
+<!-- BLOG:END -->
+
+<p align="center">
+  <a href="https://werlist99.blogspot.com/"><b>Read the blog →</b></a> ·
+  <a href="https://extefw99.blogspot.com/">Extensions Hub</a> ·
+  <a href="https://addons.mozilla.org/en-US/firefox/user/19705561/">Firefox Add-ons</a>
+</p>
 
 ---
 
@@ -139,6 +174,22 @@ fun_fact: "I automate everything I do more than twice"
 <div align="center">
 
 [![Trophies](https://github-profile-trophy.vercel.app/?username=zougar99&theme=tokyonight&no-frame=true&no-bg=true&column=7)](https://github.com/zougar99)
+
+</div>
+
+---
+
+## 📫 Let's connect
+
+<div align="center">
+
+| Platform | Where |
+|:---|:---|
+| 💬 **Telegram** | [@werlist99](https://t.me/werlist99) — fastest way to reach me |
+| 🦊 **Firefox Add-ons** | [addons.mozilla.org/user/19705561](https://addons.mozilla.org/en-US/firefox/user/19705561/) |
+| ✍️ **Tech blog** | [werlist99.blogspot.com](https://werlist99.blogspot.com/) — Windows guides & fixes |
+| 📦 **Extensions Hub** | [extefw99.blogspot.com](https://extefw99.blogspot.com/) — add-ons catalogue |
+| 🐙 **GitHub** | [github.com/zougar99](https://github.com/zougar99) |
 
 </div>
 

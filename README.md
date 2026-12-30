@@ -61,9 +61,9 @@ fun_fact: "I automate everything I do more than twice"
 **🔭 Currently building**
 
 - **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** — Smart Savings - native Android finance app (Kotlin/Compose) with Google Drive sync, OCR…
-  <sub>Kotlin · pushed 5 days ago</sub>
+  <sub>Kotlin · pushed 6 days ago</sub>
 - **[aegis-one-antivirus](https://github.com/zougar99/aegis-one-antivirus)** — Aegis One Antivirus - Windows security prototype: PySide6 UI, local scan/quarantine…
-  <sub>Python · pushed 24 days ago</sub>
+  <sub>Python · pushed 25 days ago</sub>
 - **[YouTube-Shorts-Flow](https://github.com/zougar99/YouTube-Shorts-Flow)** — Automated YouTube Shorts pipeline — chain analysis, clipping, and OAuth publishing with…
   <sub>JavaScript · pushed 26 days ago</sub>
 
@@ -74,7 +74,7 @@ fun_fact: "I automate everything I do more than twice"
 
 - 🟢 **1,245** contributions in the last year
 - 📦 **41** public projects · ⭐ **42** stars · 🍴 **3** forks
-- 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 5 days ago
+- 🚀 Last shipped: **[smart-savings-android](https://github.com/zougar99/smart-savings-android)** · 6 days ago
 - 💻 Mostly **Python** (24 repos)
 - 📝 Latest post: **[🧹 Clean Install Windows 11 26H2: Step-by-Step (No Data Loss)](https://werlist99.blogspot.com/2026/11/clean-install-windows-11-26h2-step-by.html)** · 07 Dec 2026
 

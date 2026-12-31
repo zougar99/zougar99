@@ -61,7 +61,7 @@ fun_fact: "I automate everything I do more than twice"
 **🔭 Currently building**
 
 - **[aegis-one-antivirus](https://github.com/zougar99/aegis-one-antivirus)** — Aegis One Antivirus - Windows security prototype: PySide6 UI, local scan/quarantine…
-  <sub>Python · pushed 25 days ago</sub>
+  <sub>Python · pushed 26 days ago</sub>
 - **[YouTube-Shorts-Flow](https://github.com/zougar99/YouTube-Shorts-Flow)** — Automated YouTube Shorts pipeline — chain analysis, clipping, and OAuth publishing with…
   <sub>JavaScript · pushed 27 days ago</sub>
 - **[traffic-bot](https://github.com/zougar99/traffic-bot)** — 🚦 Desktop traffic lab — Selenium Chrome sessions, proxy rotation, search modes, Telegram…
@@ -72,9 +72,9 @@ fun_fact: "I automate everything I do more than twice"
 
 **📊 By the numbers**
 
-- 🟢 **1,246** contributions in the last year
-- 📦 **40** public projects · ⭐ **42** stars · 🍴 **3** forks
-- 🚀 Last shipped: **[aegis-one-antivirus](https://github.com/zougar99/aegis-one-antivirus)** · 25 days ago
+- 🟢 **1,296** contributions in the last year
+- 📦 **39** public projects · ⭐ **42** stars · 🍴 **3** forks
+- 🚀 Last shipped: **[aegis-one-antivirus](https://github.com/zougar99/aegis-one-antivirus)** · 26 days ago
 - 💻 Mostly **Python** (24 repos)
 - 📝 Latest post: **[🧹 Clean Install Windows 11 26H2: Step-by-Step (No Data Loss)](https://werlist99.blogspot.com/2026/11/clean-install-windows-11-26h2-step-by.html)** · 07 Dec 2026
 
@@ -171,8 +171,8 @@ Three projects that show how I work — pick one and read the code:
 <!-- ACHIEVEMENTS:START -->
 | | Achievement | Tier | Times |
 |:--:|:---|:---|:--:|
+| 🤝 | **[Pair Extraordinaire](https://github.com/zougar99?achievement=pair-extraordinaire&tab=achievements)** | 🥉 Bronze | ×2 |
 | 🦈 | **[Pull Shark](https://github.com/zougar99?achievement=pull-shark&tab=achievements)** | 🥉 Bronze | ×2 |
-| 🤝 | **[Pair Extraordinaire](https://github.com/zougar99?achievement=pair-extraordinaire&tab=achievements)** | 🥉 Bronze | ×1 |
 | 🎯 | **[YOLO](https://github.com/zougar99?achievement=yolo&tab=achievements)** | 🥉 Bronze | ×1 |
 | ⚡ | **[Quickdraw](https://github.com/zougar99?achievement=quickdraw&tab=achievements)** | 🥉 Bronze | ×1 |
 
